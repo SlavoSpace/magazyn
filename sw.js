@@ -18,6 +18,9 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
 
   if (req.mode === 'navigate') {
+    // tylko strona Spisu (katalog główny); inne strony domeny, np. moduł zakupów /zakupy/, idą prosto z sieci
+    // i nie nadpisują kopii Spisu na wypadek braku sieci w chłodni (10.12.2026)
+    if (url.pathname !== '/' && url.pathname !== '/index.html') return;
     e.respondWith((async () => {
       const p = await caches.open(PAMIEC);
       try {
