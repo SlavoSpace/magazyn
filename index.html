@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Magazyn">
 <meta name="robots" content="noindex, nofollow">
-<meta name="magazyn-wersja" content="2026-12-15 07:41 · 17eeedb">
+<meta name="magazyn-wersja" content="2026-12-20 08:46 · 9269099">
 <title>Magazyn</title>
 <link rel="apple-touch-icon" href="ikona-180.png"><link rel="icon" type="image/png" href="ikona-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -403,6 +403,45 @@ button.tw:hover{background:var(--wybrany)}
 .etk-uw{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,159,28,.18);color:var(--tekst)}
 .tw-poza{margin:12px 0 4px;padding:10px 12px;border-radius:12px;border:1px solid var(--ramka2);font-size:14px}
 @media (max-width:760px){.tw-w{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tw-n{grid-column:1/-1}}
+
+/* ── Stany i Miesiąc (016) ── */
+.tw.grupa-t{min-height:44px;background:var(--pow3);font-weight:800}
+.tw.grupa-t .sz{font-weight:600}
+.tw.ujemny .r{color:var(--blTekst)}
+.kafle.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kontrola.zle{border-color:var(--blRamka);background:var(--blTlo);color:var(--blTekst)}
+.kod-n{color:var(--tekst3)}
+.ell{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-szcz{flex-wrap:wrap;align-items:center}
+.mg-tab .tw{grid-template-columns:minmax(0,1fr) 118px 118px 118px 110px 118px}
+.mk-tab .tw{grid-template-columns:minmax(0,1fr) 96px 128px minmax(0,1fr)}
+.mp-tab .tw{grid-template-columns:56px 118px minmax(0,1fr) 112px 112px 92px}
+.mr-tab .tw{grid-template-columns:minmax(0,1fr) 130px 190px 120px 100px}
+.mko-tab .tw{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) 140px 112px 92px}
+.mp-tab .tw.pw .r{color:var(--mocTekst)}
+.mk-tab .tw > :nth-child(4){padding-left:12px}
+.pasek > .ikona.mala:last-child{margin-left:auto}
+.arkusz.szeroki.karta-ark{width:min(980px,100%)}
+.hi-tab .tw .n{white-space:normal;overflow:visible;line-height:1.3;padding-block:8px}
+.pod{display:block;font-weight:500}
+@media (max-width:980px){
+  .mg-tab .tw{grid-template-columns:minmax(0,1fr) 100px 100px 100px 92px 104px}
+  .mp-tab .tw{grid-template-columns:52px 104px minmax(0,1fr) 100px 100px 80px}
+  .mr-tab .tw{grid-template-columns:minmax(0,1fr) 116px 170px 108px 90px}
+  .mko-tab .tw{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr) 110px 100px 80px}
+}
+@media (max-width:760px){
+  .kafle.k3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .mg-tab .tw{grid-template-columns:minmax(0,1fr) 96px 104px}
+  .mk-tab .tw{grid-template-columns:minmax(0,1fr) 112px}
+  .mp-tab .tw{grid-template-columns:48px minmax(0,1fr) 100px}
+  .mr-tab .tw{grid-template-columns:minmax(0,1fr) 110px 100px}
+  .mko-tab .tw{grid-template-columns:48px minmax(0,1fr) 100px}
+  .mg-tab .tw .opc,.mk-tab .tw .opc,.mp-tab .tw .opc,.mr-tab .tw .opc,.mko-tab .tw .opc{display:none}
+  .st-tab .tw .n{white-space:normal;line-height:1.25;padding-block:6px}
+  .st-tab .tw .n .kod{display:block;font-size:12px;margin:0 0 1px}
+  .mk-tab .tw > :nth-child(4){padding-left:0}
+}
 
 </style>
 </head>
@@ -1101,6 +1140,7 @@ button.tw:hover{background:var(--wybrany)}
   function kosztyOtwarte() { return Date.now() >= KOSZTY_OD; }
   // bilans otwarcia z bazy (010): przyjęcia liczą się od jego daty; starsza baza bez 010 nie zna bo_od
   var BO = { znany: false, od: null, nr: null };
+  function dzienPo(iso) { var d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); }
   function dzienPrzed(iso) { var d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); }
 
   var S = {
@@ -1111,7 +1151,9 @@ button.tw:hover{background:var(--wybrany)}
     sl: null, slCzeka: true, slPew: 'wszystkie', slDost: '', slSzukaj: '', slWidok: 'nazwy', tw: null, twBrak: '', twFiltr: 'wszystkie', twSzukaj: '',
     towary: null, T: {},
     blad: '', zajete: false, wybor: null, arkusz: null, cert: null,
-    rw: null, rwBrak: '', rwSzukaj: '', rwArk: null
+    rw: null, rwBrak: '', rwSzukaj: '', rwArk: null,
+    st: null, stBrak: '', stSzukaj: '', stGrupa: '', stZakres: 'stan', karta: null,
+    mc: null, mcBrak: '', mcWidok: 'przyj'
   };
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -1336,6 +1378,8 @@ button.tw:hover{background:var(--wybrany)}
       if (wybrany && zmienilSie(stary, S.sk, wybrany)) await wczytajDokument(wybrany);
       if (S.ekran === 'slownik') await wczytajSlownik();
       if (S.ekran === 'rw' && S.rw) await wczytajRw(S.rw.dzien);
+      if (S.ekran === 'stany' && S.st) await wczytajStany();
+      if (S.ekran === 'miesiac' && S.mc && S.mc.status !== 'zamkniety') await wczytajMiesiac(S.mc.miesiac);
       if (!S.arkusz) render();
     } else if (S.etap === 'app' && !S.arkusz) render();
     if (S.etap === 'app') planuj(CO_ILE);
@@ -1352,8 +1396,11 @@ button.tw:hover{background:var(--wybrany)}
     if (S.etap !== 'app') return;
     zastosujMotyw();
     var zap = zapamietaj();
-    var widok = S.ekran === 'slownik' ? wSlownik() : S.ekran === 'rw' ? wRw() : wSkrzynka();
+    var widok = S.ekran === 'slownik' ? wSlownik() : S.ekran === 'rw' ? wRw() : S.ekran === 'stany' ? wStany() : S.ekran === 'miesiac' ? wMiesiac() : wSkrzynka();
     $('#app').innerHTML = wNaglowek() + (S.blad ? '<div class="komunikat" role="alert">' + esc(S.blad) + '</div>' : '') + widok;
+    // telefon: zakładki przewijają się w bok — bieżąca zostaje na środku
+    var akt = $('.zakl-dol [aria-pressed="true"]'), dol = akt && akt.closest('.zakl-dol');
+    if (dol && dol.scrollWidth > dol.clientWidth) { var ra = akt.getBoundingClientRect(), rd = dol.getBoundingClientRect(); dol.scrollLeft += (ra.left + ra.width / 2) - (rd.left + rd.width / 2); }
     przywroc(zap);
     if (S.arkusz) rysujArkusz();
   }
@@ -1379,7 +1426,9 @@ button.tw:hover{background:var(--wybrany)}
     var zakl = '<div class="seg" role="tablist">' +
       '<button role="tab" data-a="ekran" data-e="skrzynka" aria-pressed="' + (S.ekran === 'skrzynka') + '">Skrzynka' + (nowe ? '<span class="licz">' + nowe + '</span>' : '') + '</button>' +
       '<button role="tab" data-a="ekran" data-e="slownik" aria-pressed="' + (S.ekran === 'slownik') + '">Słownik' + (czeka ? '<span class="licz">' + czeka + '</span>' : '') + '</button>' +
-      '<button role="tab" data-a="ekran" data-e="rw" aria-pressed="' + (S.ekran === 'rw') + '" data-test="zakl-rw">RW' + (rwCzeka() ? '<span class="licz">' + rwCzeka() + '</span>' : '') + '</button></div>';
+      '<button role="tab" data-a="ekran" data-e="rw" aria-pressed="' + (S.ekran === 'rw') + '" data-test="zakl-rw">RW' + (rwCzeka() ? '<span class="licz">' + rwCzeka() + '</span>' : '') + '</button>' +
+      '<button role="tab" data-a="ekran" data-e="stany" aria-pressed="' + (S.ekran === 'stany') + '" data-test="zakl-stany">Stany</button>' +
+      '<button role="tab" data-a="ekran" data-e="miesiac" aria-pressed="' + (S.ekran === 'miesiac') + '" data-test="zakl-miesiac">Miesiąc</button></div>';
     var dzis = R.dzisWarszawa(), ja = S.ja || {};
     return '<header class="nag">' +
       '<div class="nag-l"><span class="nag-tyt bebas">MAGAZYN</span></div>' +
@@ -1454,13 +1503,15 @@ button.tw:hover{background:var(--wybrany)}
       var przedBo = !!(BO.od && d.dostawa && String(d.dostawa).slice(0, 10) < BO.od);
       var bezBo = BO.znany && !BO.od;
       if (d.status === 'nowy' && mozeSlownik()) stopka = '<div class="stopka"><span class="info" data-test="przyjmij-info">' + (przedBo
-          ? 'Dostawa z ' + R.dataPl(d.dostawa) + ' jest już w bilansie otwarcia (Spis z ' + R.dataPl(dzienPrzed(BO.od)) + '), więc na stan nie wchodzi. Dopasowania nadal uczą słownik.'
+          ? 'Dostawa z ' + R.dataPl(d.dostawa) + ' jest już w bilansie otwarcia (Spis z ' + R.dataPl(dzienPrzed(BO.od)) + '), więc na stan nie wchodzi. „Do historii” zdejmie fakturę ze skrzynki.'
           : otw ? 'Potwierdź albo wybierz towar przy ' + otw + (otw === 1 ? ' pozycji' : ' pozycjach') + '. Słownik zapamięta wybór dla ' + esc(krotkoD(d.dost)) + '.'
           : !otwarte ? 'Wszystko dopasowane. Przyjęcia na stan od ' + TERMINY.przyjecia + ' (próba).'
           : bezBo ? 'Wszystko dopasowane. Przyjęcia ruszą po bilansie otwarcia.'
           : 'Wszystko dopasowane. Stan i ceny średnie zmienią się w chwili przyjęcia.') + '</span>' +
-        '<button class="glowny" data-a="przyjmij" data-id="' + d0.id + '" data-test="przyjmij"' + (otw || !otwarte || przedBo || bezBo ? ' disabled' : '') + '>Przyjmij na stan' +
-        (przedBo ? '' : !otwarte ? ' · od ' + TERMINY.przyjecia : bezBo ? ' · po bilansie otwarcia' : '') + '</button></div>';
+        (przedBo
+          ? '<button class="glowny" data-a="do-historii" data-id="' + d0.id + '" data-test="do-historii">Do historii</button></div>'
+          : '<button class="glowny" data-a="przyjmij" data-id="' + d0.id + '" data-test="przyjmij"' + (otw || !otwarte || bezBo ? ' disabled' : '') + '>Przyjmij na stan' +
+            (!otwarte ? ' · od ' + TERMINY.przyjecia : bezBo ? ' · po bilansie otwarcia' : '') + '</button></div>');
       if (d.status === 'przyjety' && mozeSlownik()) {
         var dzis = d.kiedy && R.dzisWarszawa(Date.parse(d.kiedy)) === R.dzisWarszawa(Date.now());
         stopka = '<div class="stopka"><span class="info">Na stanie od ' + R.dataPl(d.dostawa) + ' jako ' + esc(d.nr_mag || '') + '. Pomyłkę cofa korekta KOR — ślad zostaje w historii.</span>' +
@@ -1911,14 +1962,250 @@ button.tw:hover{background:var(--wybrany)}
       '</div></div>' +
       '<div class="ark-stopka"><button class="drugi" data-a="zamknij">Anuluj</button><button class="glowny" data-a="rw-zatwierdz-tak" data-test="rw-zatwierdz-tak"' + (S.zajete ? ' disabled' : '') + '>Zatwierdź RW</button></div>';
   }
+  /* ── Stany (016): każdy towar na dziś według grup, karta z ruchami od bilansu ── */
+  var MIESIACE = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+  function nazwaMies(iso) { var p = String(iso || '').slice(0, 7).split('-'); return p.length < 2 ? '—' : MIESIACE[+p[1] - 1] + ' ' + p[0]; }
+  function brakFunkcji(e) { return e && (e.kod === 'PGRST202' || e.status === 404); }
+  function kafel(et, w, dr, t) { return '<div class="kafel"' + (t ? ' data-test="' + t + '"' : '') + '><span class="etykieta">' + et + '</span><span class="w">' + w + '</span><span class="drobne">' + dr + '</span></div>'; }
+  function zlJm(gr, jm) { return gr == null ? '—' : R.zl(gr) + '/' + esc(R.jm(jm)); }
+  async function wczytajStany() {
+    try { S.st = await baza.rpc('magazyn_stany_dzien', {}); S.stBrak = ''; }
+    catch (e) { if (koniecSesji(e)) return; S.stBrak = brakFunkcji(e) ? 'Stany ruszą po aktualizacji bazy (migracja 016).' : R.tekstBledu(e); }
+  }
+  async function wczytajKarte(kod) {
+    try { S.karta = await baza.rpc('magazyn_karta', { p_kod: kod }); }
+    catch (e) { if (!koniecSesji(e)) S.karta = { kod: kod, blad: R.tekstBledu(e) }; }
+  }
+  function stLista() {
+    var s = S.st; if (!s) return [];
+    return (s.towary || []).filter(function (t) {
+      return (S.stZakres === 'wszystkie' || Number(t.il) !== 0 || Number(t.w) !== 0) && (!S.stGrupa || t.gr === S.stGrupa) && R.pasuje(t.kod + ' ' + t.n, S.stSzukaj);
+    });
+  }
+  function wStany() {
+    var s = S.st, grupy = (s && s.grupy) || [];
+    var pasek = '<div class="pasek pasek-stany"><h1>Stany</h1>' +
+      (s && s.dzien ? '<span class="chip" data-test="st-dzien">' + (s.dzien === s.dzis ? 'na dziś, ' : 'na ') + R.dataPl(s.dzien) + '</span>' : '') +
+      '<input class="szukaj" type="search" data-f="st-szukaj" placeholder="Szukaj towaru" value="' + esc(S.stSzukaj) + '" aria-label="Szukaj towaru">' +
+      '<select class="wybor-dost" data-f="st-grupa" aria-label="Grupa towarów" data-test="st-grupa"><option value="">Wszystkie grupy</option>' +
+        grupy.map(function (g) { return '<option value="' + esc(g.gr) + '"' + (S.stGrupa === g.gr ? ' selected' : '') + '>' + esc(g.nazwa) + '</option>'; }).join('') + '</select>' +
+      '<div class="seg"><button data-a="st-zakres" data-v="stan" aria-pressed="' + (S.stZakres !== 'wszystkie') + '">Na stanie</button>' +
+        '<button data-a="st-zakres" data-v="wszystkie" aria-pressed="' + (S.stZakres === 'wszystkie') + '" data-test="st-wszystkie">Wszystkie</button></div>' +
+      '<span class="odstep"></span><button class="ikona mala" data-a="pomoc" data-e="stany" aria-label="Instrukcja">' + IK.info + '</button></div>';
+    var tresc;
+    if (S.stBrak) tresc = '<p class="komunikat" role="alert">' + esc(S.stBrak) + '</p>';
+    else if (!s) tresc = '<p class="ladowanie">Wczytuję stany…</p>';
+    else if (!s.bo_od) tresc = '<p class="pusto" data-test="st-bez-bo">Stany liczą się od bilansu otwarcia. W próbie bilans powstał ze Spisu z 13.12, od startu powstanie z remanentu 31.12.</p>';
+    else tresc = wStKafle(s) + wStUwagi(s) + '<div data-czesc="st-lista">' + wStLista() + '</div>' +
+      '<p class="drobne">Stan = bilans otwarcia + przyjęcia − RW + PW. Cena średnia zmienia się przy każdym przyjęciu, a RW wycenia zużycie po tej cenie. Stuknij towar, żeby zobaczyć jego ruchy.</p>';
+    return pasek + '<main class="tresc" data-przewin="stany"><div class="wnetrze">' + tresc + '</div></main>';
+  }
+  function wStKafle(s) {
+    return '<div class="kafle">' +
+      kafel('Wartość magazynu', R.zl(s.wartosc_gr), 'netto, po cenie średniej', 'st-wartosc') +
+      kafel('Towary na stanie', String(s.na_stanie), s.ujemne ? s.ujemne + ' z ujemnym stanem' : 'bez ujemnych stanów', 'st-na-stanie') +
+      kafel('Bilans otwarcia', R.dataPl(s.bo_od), esc(s.bo_nr || ''), '') +
+      kafel('RW zatwierdzone do', s.rw_do ? R.dataPl(s.rw_do) : '—', s.rw_do ? esc(s.rw_nr || '') : 'jeszcze żadnego dnia', 'st-rw') + '</div>';
+  }
+  function wStUwagi(s) {
+    var c = s.rw_czeka || [], h = '';
+    if (c.length) h += '<div class="alarm-k" data-test="st-czeka"><div><b>RW ' + (c.length === 1 ? 'z ' + R.dataPl(c[0]) : 'z ' + c.length + ' dni') + ' czeka na zatwierdzenie' + (c.length > 1 ? ' (od ' + R.dzienKr(c[0]) + ')' : '') + '</b>' +
+      '<p>Stany pokazują bilans otwarcia, przyjęcia i zatwierdzone RW' + (s.rw_do ? ' do ' + R.dataPl(s.rw_do) : '') + '. Zużycie z tych dni odejmie się po zatwierdzeniu RW.</p></div>' +
+      '<div class="akcje"><button class="drugi maly" data-a="ekran" data-e="rw">Otwórz RW dnia</button></div></div>';
+    if (s.ujemne) h += '<div class="alarm-k bl" data-test="st-ujemne"><div><b>' + s.ujemne + ' ' + odm(s.ujemne, 'towar ma', 'towary mają', 'towarów ma') + ' ujemny stan</b>' +
+      '<p>Zwykle to cofnięte przyjęcie po zatwierdzonym RW albo pomyłka jednostki. Takie towary są w liście na czerwono — stuknij, żeby zobaczyć ruchy.</p></div><div class="akcje"></div></div>';
+    return h;
+  }
+  function wStLista() {
+    var lista = stLista(), grupy = (S.st && S.st.grupy) || [];
+    var nag = '<div class="tw nag-t"><span>Towar</span><span class="r">Stan</span><span class="r c">Cena średnia</span><span class="r">Wartość</span></div>';
+    if (!lista.length) return '<div class="tab st-tab">' + nag + '<p class="pusto">' + (S.stSzukaj ? 'Nic nie pasuje do „' + esc(S.stSzukaj) + '”.' : 'Brak towarów na stanie w tej grupie.') + '</p></div>';
+    var wg = {}, suma = 0, html = '';
+    lista.forEach(function (t) { (wg[t.gr] = wg[t.gr] || []).push(t); });
+    grupy.forEach(function (g) {
+      var tw = wg[g.gr]; if (!tw) return;
+      var w = tw.reduce(function (a, t) { return a + Number(t.w || 0); }, 0); suma += w;
+      html += '<div class="tw grupa-t" data-test="st-grupa-' + esc(g.gr) + '"><span class="n">' + esc(g.nazwa) + '</span><span class="r sz">' + tw.length + ' ' + odm(tw.length, 'towar', 'towary', 'towarów') + '</span><span class="c"></span><span class="r">' + R.zl(w) + '</span></div>' +
+        tw.map(function (t) {
+          return '<button class="tw' + (Number(t.il) < 0 ? ' ujemny' : '') + '" data-a="karta" data-k="' + esc(t.kod) + '" data-test="st-wiersz-' + esc(t.kod) + '">' +
+            '<span class="n"><span class="kod">' + esc(t.kod) + '</span>' + esc(t.n) + '</span><span class="r">' + rwIl(t.il, t.jm) + '</span>' +
+            '<span class="r c sz">' + zlJm(t.cena_gr, t.jm) + '</span><span class="r">' + R.zl(t.w) + '</span></button>';
+        }).join('');
+    });
+    return '<div class="tab st-tab">' + nag + html + '<div class="tw suma" data-test="st-suma"><span class="n">Razem: ' + lista.length + ' ' + odm(lista.length, 'towar', 'towary', 'towarów') + '</span><span></span><span class="c"></span><span class="r">' + R.zl(suma) + '</span></div></div>';
+  }
+  function arkKarta() {
+    var k = S.karta || {};
+    if (!k.ruchy) return arkNag('Karta towaru', esc(k.kod || '')) + '<div class="ark-tresc">' + (k.blad ? '<p class="komunikat" role="alert">' + esc(k.blad) + '</p>' : '<p class="ladowanie">Wczytuję ruchy…</p>') + '</div>';
+    var ost = k.ruchy.length ? k.ruchy[k.ruchy.length - 1] : null, il = ost ? Number(ost.s_il) : Number(k.przed_il), w = ost ? Number(ost.s_w) : Number(k.przed_gr);
+    var TYP = { BO: 'bilans otwarcia', FZ: 'przyjęcie', PZ: 'przyjęcie z WZ', RW: 'RW dnia', PW: 'nadwyżka PW', KOR: 'korekta' };
+    var wiersze = k.ruchy.slice().reverse().map(function (r) {
+      var x = Number(r.il), opis = '<b>' + esc(r.nr) + '</b> · ' + (r.typ === 'KOR' && /^ZP /.test(r.nr) ? 'zamknięcie próby' : TYP[r.typ] || esc(r.typ));
+      if (r.faktura) opis += '<span class="sz pod">' + esc(R.nazwaDostawcy({ s: r.dost_s, n: r.dost })) + ' ' + esc(r.faktura) + '</span>';
+      return '<div class="tw" data-test="karta-ruch"><span class="sz">' + R.dzienKr(r.data) + '</span><span class="n">' + opis + '</span>' +
+        '<span class="r">' + (x > 0 ? R.liczba(x, 3) : '') + '</span><span class="r">' + (x < 0 ? R.liczba(-x, 3) : '') + '</span>' +
+        '<span class="r opc">' + R.liczba(r.s_il, 3) + '</span><span class="r opc">' + (r.cena_gr != null ? R.zl(r.cena_gr) : '—') + '</span></div>';
+    }).join('');
+    return arkNag('<span class="kod-n">' + esc(k.kod) + '</span> ' + esc(k.n), esc(k.grupa) + ' · jednostka: ' + esc(R.jm(k.jm)) + ' · ruchy od ' + R.dataPl(k.od)) +
+      '<div class="ark-tresc"><div class="kafle k3">' +
+        kafel('Stan', rwIl(il, k.jm), '', 'karta-stan') +
+        kafel('Cena średnia', il > 0 ? R.zl(Math.round(w / il)) : '—', 'za ' + esc(R.jm(k.jm)), '') +
+        kafel('Wartość', R.zl(w), 'netto', '') + '</div>' +
+      '<div class="tab hi-tab"><div class="tw nag-t"><span>Data</span><span>Dokument</span><span class="r">Przychód</span><span class="r">Rozchód</span><span class="r opc">Stan</span><span class="r opc">Średnia</span></div>' +
+      (wiersze || '<p class="pusto">Bez ruchów od bilansu otwarcia.</p>') + '</div></div>';
+  }
+
+  /* ── Miesiąc (016): raport dla Marii według wzoru z 11.12, zamknięcie miesiąca (Sławek) ── */
+  async function wczytajMiesiac(m) {
+    try { S.mc = await baza.rpc('magazyn_miesiac', m ? { p_miesiac: m } : {}); S.mcBrak = ''; }
+    catch (e) { if (koniecSesji(e)) return; S.mcBrak = brakFunkcji(e) ? 'Raport miesiąca ruszy po aktualizacji bazy (migracja 016).' : R.tekstBledu(e); }
+  }
+  function wMiesiac() {
+    var m = S.mc, pasek = '<div class="pasek pasek-rw"><h1>Miesiąc</h1>';
+    if (m && m.miesiac) {
+      var lista = (m.miesiace || []).map(function (x) { return x.miesiac; }), i = lista.indexOf(m.miesiac);
+      var wcz = i > 0 ? lista[i - 1] : '', pozn = i >= 0 && i < lista.length - 1 ? lista[i + 1] : '';
+      pasek += '<div class="rw-dzien"><button class="ikona mala" data-a="mc-m" data-v="' + wcz + '"' + (wcz ? '' : ' disabled') + ' aria-label="Miesiąc wcześniej">' + IK.wstecz + '</button>' +
+        '<span class="rw-data" data-test="mc-nazwa">' + nazwaMies(m.miesiac) + '</span>' +
+        '<button class="ikona mala" data-a="mc-m" data-v="' + pozn + '"' + (pozn ? '' : ' disabled') + ' aria-label="Miesiąc później">' + IK.dalej + '</button></div>' + wMcStatus(m);
+    }
+    pasek += '<span class="odstep"></span><button class="ikona mala" data-a="pomoc" data-e="miesiac" aria-label="Instrukcja">' + IK.info + '</button></div>';
+    var tresc;
+    if (S.mcBrak) tresc = '<p class="komunikat" role="alert">' + esc(S.mcBrak) + '</p>';
+    else if (!m) tresc = '<p class="ladowanie">Liczę raport miesiąca…</p>';
+    else tresc = (m.magazyn ? wMcKafle(m) + wMcKontrola(m) + wMcGrupy(m) : '<p class="pusto" data-test="mc-bez-bo">Ten miesiąc jest sprzed bilansu otwarcia — magazyn liczy się od niego.</p>') +
+      wMcKoszty(m) + wMcCzeka(m) + wMcSzczegoly(m);
+    return pasek + '<main class="tresc" data-przewin="miesiac"><div class="wnetrze">' + tresc + '</div>' + (m && !S.mcBrak ? wMcStopka(m) : '') + '</main>';
+  }
+  function wMcStatus(m) {
+    if (m.status === 'zamkniety') return '<span class="chip ok" data-test="mc-status">' + IK.ok + 'zamknięty' + (m.zamknal ? ' · ' + esc(m.zamknal) : '') + '</span>';
+    if (m.proba) return '<span class="chip moc" data-test="mc-status">próba od ' + R.dzienKr(m.od) + '</span>';
+    return '<span class="chip uw" data-test="mc-status">otwarty</span>';
+  }
+  function wMcKafle(m) {
+    var g = m.magazyn;
+    return '<div class="kafle">' +
+      kafel('Stan na początek', R.zl(g.pocz_gr), R.dataPl(m.od) + ' · ' + esc(m.bo_nr || 'bilans otwarcia'), 'mc-pocz') +
+      kafel('Przyjęcia', R.zl(g.przyj_gr), g.przyj_dok + ' FZ/PZ' + (Number(g.kor_dok) ? ' · ' + g.kor_dok + ' ' + odm(g.kor_dok, 'korekta', 'korekty', 'korekt') : ''), 'mc-przyj') +
+      kafel('RW · zużycie', R.zl(g.rw_gr), g.rw_dni + ' ' + odm(g.rw_dni, 'dzień zatwierdzony', 'dni zatwierdzone', 'dni zatwierdzonych') + (Number(g.pw_gr) ? ' · PW ' + R.zl(g.pw_gr) : ''), 'mc-rw') +
+      kafel(m.pelny ? 'Stan na koniec' : 'Stan na dziś', R.zl(g.kon_gr), m.zp ? 'po korekcie ' + esc(m.zp) : R.dataPl(m.do), 'mc-kon') + '</div>';
+  }
+  function wMcKontrola(m) {
+    var g = m.magazyn, ok = Number(g.kontrola_gr) === 0, zg = Number(g.rw_dni_gr) === Number(g.rw_gr) && Number(g.pw_dni_gr) === Number(g.pw_gr);
+    return '<div class="kontrola' + (ok && zg ? '' : ' zle') + '" data-test="mc-kontrola"><span>Bilans kontrolny: początek + przyjęcia − RW + PW' + (Number(g.zp_gr) ? ' − ZP' : '') + ' − koniec' +
+      (zg ? ' · RW zgodne z zatwierdzonymi dniami' : ' · RW w księdze ' + R.zl(g.rw_gr) + ', w dniach RW ' + R.zl(g.rw_dni_gr)) + '</span>' +
+      '<span class="kontrola-w">' + (ok && zg ? IK.ok : '') + R.zl(g.kontrola_gr) + '</span></div>';
+  }
+  function mcInne(x) { return Number(x.pw_gr || 0) - Number(x.zp_gr || 0) + Number(x.inne_gr || 0); }
+  function wMcGrupy(m) {
+    var g = m.magazyn, gr = g.grupy || [], z = Number(g.zp_gr) !== 0;
+    var wiersz = function (n, x, kl, t) {
+      return '<div class="tw' + kl + '"' + (t ? ' data-test="' + t + '"' : '') + '><span class="n">' + n + '</span><span class="r opc">' + R.zl(x.pocz_gr) + '</span><span class="r opc">' + R.zl(x.przyj_gr) + '</span>' +
+        '<span class="r">' + R.zl(x.rw_gr) + '</span><span class="r opc">' + R.zl(mcInne(x)) + '</span><span class="r">' + R.zl(x.kon_gr) + '</span></div>';
+    };
+    return '<div class="sekcja-t"><h3>Magazyn według grup</h3><span class="drobne">netto' + (z ? ' · ZP: korekta zerująca na koniec próby' : '') + '</span></div>' +
+      '<div class="tab mg-tab"><div class="tw nag-t"><span>Grupa towarów</span><span class="r opc">Początek</span><span class="r opc">Przyjęcia</span><span class="r">RW</span><span class="r opc">' + (z ? 'PW i ZP' : 'PW') + '</span><span class="r">' + (m.pelny ? 'Koniec' : 'Na dziś') + '</span></div>' +
+      (gr.length ? gr.map(function (x) { return wiersz(esc(x.nazwa), x, '', 'mc-grupa-' + esc(x.gr)); }).join('') + wiersz('Razem', g, ' suma', 'mc-razem') : '<p class="pusto">Bez ruchów w tym miesiącu.</p>') + '</div>';
+  }
+  function wMcKoszty(m) {
+    var k = m.koszty || {}, z = m.zakupy || {}, gr = k.grupy || [], p = k.poza || {};
+    var w = gr.map(function (x) {
+      return '<div class="tw" data-test="mc-koszt"><span class="n">' + esc(x.grupa) + '</span><span class="r opc">' + x.n + '</span><span class="r">' + R.zl(x.netto_gr) + '</span><span class="sz opc ell">' + esc((x.opisy || []).slice(0, 4).join(', ').toLowerCase()) + '</span></div>';
+    }).join('');
+    if (Number(p.n)) w += '<div class="tw" data-test="mc-poza"><span class="n">Inne: pozycje poza magazynem z faktur towarowych</span><span class="r opc">' + p.dok + '</span><span class="r">' + R.zl(p.netto_gr) + '</span><span class="sz opc ell">' + p.n + ' ' + odm(p.n, 'pozycja', 'pozycje', 'pozycji') + '</span></div>';
+    return '<div class="sekcja-t"><h3>Koszty według grup</h3><span class="drobne">miesiąc dostawy albo usługi</span></div>' +
+      '<div class="tab mk-tab"><div class="tw nag-t"><span>Grupa kosztów</span><span class="r opc">Dokumenty</span><span class="r">Netto</span><span class="opc">Opisy zdarzeń</span></div>' +
+      (w ? w + '<div class="tw suma" data-test="mc-koszty-razem"><span class="n">Razem</span><span class="opc"></span><span class="r">' + R.zl(k.razem_gr) + '</span><span class="opc"></span></div>' : '<p class="pusto">Jeszcze bez opisanych kosztów w tym miesiącu.</p>') + '</div>' +
+      (Number(z.n) ? '<p class="drobne" data-test="mc-zakupy">Zakupy bez przyjęcia na stan (zaliczki, faktury zbiorcze): ' + z.n + ' ' + odm(z.n, 'faktura', 'faktury', 'faktur') + ', ' + R.zl(z.netto_gr) + ' netto.</p>' : '');
+  }
+  function wMcCzeka(m) {
+    if (m.status === 'zamkniety') return m.mimo ? '<p class="drobne">Zamknięty mimo dokumentów, które czekały w skrzynce — są poza tym raportem.</p>' : '';
+    var c = m.czeka || {}, rw = c.rw || [], h = [];
+    if (Number(c.towar)) h.push(c.towar + ' ' + odm(c.towar, 'faktura towarowa', 'faktury towarowe', 'faktur towarowych'));
+    if (Number(c.koszt)) h.push(c.koszt + ' ' + odm(c.koszt, 'faktura kosztowa', 'faktury kosztowe', 'faktur kosztowych'));
+    if (Number(c.zakup)) h.push(c.zakup + ' ' + odm(c.zakup, 'zakup bez przyjęcia', 'zakupy bez przyjęcia', 'zakupów bez przyjęcia'));
+    if (rw.length) h.push('RW z ' + rw.length + ' ' + odm(rw.length, 'dnia', 'dni', 'dni') + ' bez zatwierdzenia (od ' + R.dzienKr(rw[0]) + ')');
+    if (!h.length) return '<div class="kontrola" data-test="mc-czeka"><span>' + (m.pelny ? 'Przed zamknięciem: wszystko rozliczone' : 'Na dziś wszystko rozliczone') + '</span><span class="kontrola-w">' + IK.ok + '</span></div>';
+    return '<div class="alarm-k" data-test="mc-czeka"><div><b>' + (m.pelny ? 'Przed zamknięciem czeka' : 'Do rozliczenia w tym miesiącu (na dziś)') + '</b><p>' + h.join(' · ') + '.</p></div><div class="akcje">' +
+      (Number(c.dok) && mozeRodzaj() ? '<button class="drugi maly" data-a="ekran" data-e="skrzynka">Skrzynka</button>' : '') +
+      (rw.length ? '<button class="drugi maly" data-a="ekran" data-e="rw">RW dnia</button>' : '') + '</div></div>';
+  }
+  function wMcSzczegoly(m) {
+    var W = [['przyj', 'Przyjęcia'], ['rw', 'RW dzienne'], ['koszty', 'Koszty'], ['stan', 'Stan na koniec']];
+    if (!m.magazyn) W = W.filter(function (x) { return x[0] === 'koszty'; });
+    var v = W.some(function (x) { return x[0] === S.mcWidok; }) ? S.mcWidok : W[0][0];
+    var seg = '<div class="seg zawijany" role="tablist">' + W.map(function (x) { return '<button data-a="mc-widok" data-v="' + x[0] + '" aria-pressed="' + (v === x[0]) + '" data-test="mc-widok-' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    return '<div class="sekcja-t mc-szcz"><h3>Zestawienia dla Marii</h3>' + seg + '</div><div data-czesc="mc-szcz">' + wMcTabela(m, v) + '</div>';
+  }
+  function dostIFakt(x) { return esc(R.nazwaDostawcy({ s: x.dost_s, n: x.dost })) + ' <span class="sz">' + esc(x.faktura || x.nr || '') + '</span>'; }
+  function wMcTabela(m, v) {
+    var g = m.magazyn || {};
+    if (v === 'przyj') {
+      var p = g.przyjecia || [];
+      return '<div class="tab mp-tab" data-test="mc-tab-przyj"><div class="tw nag-t"><span>Data</span><span class="opc">Dokument</span><span>Dostawca · faktura</span><span class="r">Na stan</span><span class="r opc">Netto faktury</span><span class="r opc">VAT</span></div>' +
+        (p.map(function (x) {
+          return '<div class="tw"><span class="sz">' + R.dzienKr(x.data) + '</span><span class="opc">' + esc(x.nr) + '</span><span class="n">' + dostIFakt(x) + '</span>' +
+            '<span class="r">' + R.zl(x.w) + '</span><span class="r opc">' + (x.netto_gr != null ? R.zl(x.netto_gr) : '—') + '</span><span class="r opc">' + (x.vat_gr != null ? R.zl(x.vat_gr) : '—') + '</span></div>';
+        }).join('') || '<p class="pusto">Bez przyjęć w tym miesiącu.</p>') + '</div>';
+    }
+    if (v === 'rw') {
+      return '<div class="tab mr-tab" data-test="mc-tab-rw"><div class="tw nag-t"><span>Dzień</span><span>Numer</span><span class="opc">Stan</span><span class="r">RW</span><span class="r opc">PW</span></div>' +
+        ((g.rw_lista || []).map(function (x) {
+          var st = x.status === 'zatwierdzone' ? '<span class="chip ok">zatwierdzone</span>' : x.status === 'alarmy' ? '<span class="chip bl">alarmy</span>'
+            : x.dzien >= m.dzis ? '<span class="chip">po wieczornym Spisie</span>' : '<span class="chip uw">do zatwierdzenia</span>';
+          return '<div class="tw"><span>' + rwDzien(x.dzien) + '</span><span class="sz">' + esc(x.nr || '—') + '</span><span class="opc">' + st + '</span>' +
+            '<span class="r">' + (x.rw_gr != null ? R.zl(x.rw_gr) : '—') + '</span><span class="r opc">' + (Number(x.pw_gr) ? R.zl(x.pw_gr) : '—') + '</span></div>';
+        }).join('') || '<p class="pusto">Bez dni RW.</p>') + '</div>';
+    }
+    if (v === 'koszty') {
+      return '<div class="tab mko-tab" data-test="mc-tab-koszty"><div class="tw nag-t"><span>Data</span><span>Dostawca · faktura</span><span class="opc">Opis zdarzenia</span><span class="opc">Pojazd</span><span class="r">Netto</span><span class="r opc">VAT</span></div>' +
+        (((m.koszty && m.koszty.lista) || []).map(function (x) {
+          return '<div class="tw"><span class="sz">' + R.dzienKr(x.data) + '</span><span class="n">' + dostIFakt(x) + '</span>' +
+            '<span class="opc ell">' + esc(x.opis) + ' <span class="sz">· ' + esc(x.grupa) + '</span></span><span class="opc sz ell">' + esc(x.pojazd || '—') + '</span>' +
+            '<span class="r">' + R.zl(x.netto_gr) + '</span><span class="r opc">' + R.zl(x.vat_gr) + '</span></div>';
+        }).join('') || '<p class="pusto">Jeszcze bez opisanych kosztów.</p>') + '</div>';
+    }
+    var s = g.stan || [];
+    return '<div class="tab st-tab" data-test="mc-tab-stan"><div class="tw nag-t"><span>Towar</span><span class="r">Stan</span><span class="r c">Cena średnia</span><span class="r">Wartość</span></div>' +
+      (s.map(function (t) {
+        return '<div class="tw"><span class="n"><span class="kod">' + esc(t.kod) + '</span>' + esc(t.n) + '</span><span class="r">' + rwIl(t.il, t.jm) + '</span><span class="r c sz">' + zlJm(t.cena_gr, t.jm) + '</span><span class="r">' + R.zl(t.w) + '</span></div>';
+      }).join('') || '<p class="pusto">Stan na koniec jest zerowy.</p>') +
+      (s.length ? '<div class="tw suma"><span class="n">Razem: ' + s.length + ' ' + odm(s.length, 'towar', 'towary', 'towarów') + '</span><span></span><span class="c"></span><span class="r">' + R.zl(g.kon_gr) + '</span></div>' : '') + '</div>';
+  }
+  function wMcStopka(m) {
+    var nm = nazwaMies(m.miesiac), c = m.czeka || {}, info, przycisk = '';
+    if (m.status === 'zamkniety') info = 'Zamknięty ' + (m.zamknieto ? R.godzina(m.zamknieto) : '') + (m.zamknal ? ' · ' + esc(m.zamknal) : '') + '. Raport z chwili zamknięcia; dokumentów, RW i kosztów z tego miesiąca nikt już nie zmieni.';
+    else if (m.proba) info = 'To próba od bilansu z ' + R.dataPl(m.od) + ': zamknie ją korekta zerująca ZP na koniec miesiąca, a księgujemy ten miesiąc jeszcze z FIRMINO.';
+    else if (!m.architekt) info = 'Miesiąc zamyka Sławek, gdy RW z ostatniego dnia jest zatwierdzone. Do tego czasu raport liczy się na bieżąco.';
+    else if (!m.pelny) { info = 'Zamknięcie od ' + R.dataPl(dzienPo(m.koniec)) + ', po zatwierdzeniu RW z ' + R.dataPl(m.koniec) + '.'; przycisk = '<button class="glowny" disabled data-test="mc-zamknij">Zamknij ' + esc(nm) + '</button>'; }
+    else if ((c.rw || []).length) { info = 'Najpierw RW dnia: ' + c.rw.length + ' ' + odm(c.rw.length, 'dzień', 'dni', 'dni') + ' bez zatwierdzenia, pierwszy ' + R.dataPl(c.rw[0]) + '.'; przycisk = '<button class="drugi" data-a="ekran" data-e="rw">Otwórz RW dnia</button>'; }
+    else {
+      info = Number(c.dok) ? 'W skrzynce czeka ' + c.dok + ' ' + odm(c.dok, 'dokument', 'dokumenty', 'dokumentów') + ' z tego miesiąca. Możesz zamknąć mimo to — raport to zapamięta.' : 'Wszystko rozliczone. Zamknięcie zapisze raport i zablokuje okres.';
+      przycisk = '<button class="glowny" data-a="mc-zamknij" data-test="mc-zamknij">Zamknij ' + esc(nm) + '</button>';
+    }
+    return '<div class="stopka"><span class="info" data-test="mc-info">' + info + '</span>' + przycisk + '</div>';
+  }
+  function arkMcZamknij() {
+    var m = S.mc || {}, g = m.magazyn || {}, c = m.czeka || {}, k = m.koszty || {}, nm = nazwaMies(m.miesiac), mimo = Number(c.dok) > 0;
+    var wiersz = function (et, wart) { return '<div class="cw"><span class="etykieta">' + et + '</span><span class="w">' + wart + '</span><span></span></div>'; };
+    return arkNag('Zamknąć ' + esc(nm) + '?', 'Raport zostanie zapisany taki, jak teraz') +
+      '<div class="ark-tresc"><div class="cert-wiersze">' +
+        wiersz('Stan na koniec', R.zl(g.kon_gr) + ' netto') +
+        wiersz('RW · zużycie', R.zl(g.rw_gr) + ' · ' + g.rw_dni + ' ' + odm(g.rw_dni, 'dzień', 'dni', 'dni')) +
+        wiersz('Koszty', R.zl(k.razem_gr) + ' netto') +
+        (mimo ? wiersz('W skrzynce czeka', c.dok + ' ' + odm(c.dok, 'dokument', 'dokumenty', 'dokumentów') + ' z tego miesiąca — zostaną poza raportem') : '') +
+      '</div><p class="drobne">Po zamknięciu nikt nie zmieni dokumentów, RW ani kosztów z tego miesiąca.</p></div>' +
+      '<div class="ark-stopka"><button class="drugi" data-a="zamknij">Anuluj</button><button class="glowny" data-a="mc-zamknij-tak" data-test="mc-zamknij-tak"' + (S.zajete ? ' disabled' : '') + '>' + (mimo ? 'Zamknij mimo to' : 'Zamknij ' + esc(nm)) + '</button></div>';
+  }
   function otworzArkusz(a) { S.arkusz = a; rysujArkusz(); }
   function zamknijArkusz() { S.arkusz = null; S.wybor = null; var w = $('#warstwa'); if (w) { w.hidden = true; w.innerHTML = ''; } }
   function rysujArkusz() {
     var w = $('#warstwa'); if (!w || !S.arkusz) return;
     var z = zapamietaj();
     var html = S.arkusz === 'menu' ? arkMenu() : S.arkusz === 'koszty-pewne' ? arkKosztyPewne() : S.arkusz === 'opisy' ? arkOpisy() : S.arkusz === 'wybor' ? arkWybor() : S.arkusz === 'wiele' ? arkWiele() : S.arkusz === 'certyfikat' ? arkCertyfikat() : S.arkusz === 'przyjecie' ? arkPrzyjecie()
-      : S.arkusz === 'rw-popraw' ? arkRwPopraw() : S.arkusz === 'rw-potw' ? arkRwPotw() : S.arkusz === 'rw-zatwierdz' ? arkRwZatwierdz() : arkPomoc(S.arkusz);
-    w.innerHTML = '<div class="zaslona" data-a="zamknij"></div><div class="arkusz' + (S.arkusz === 'wybor' || S.arkusz === 'wiele' ? ' szeroki' : '') + '" role="dialog" aria-modal="true">' + html + '</div>';
+      : S.arkusz === 'rw-popraw' ? arkRwPopraw() : S.arkusz === 'rw-potw' ? arkRwPotw() : S.arkusz === 'rw-zatwierdz' ? arkRwZatwierdz()
+      : S.arkusz === 'karta' ? arkKarta() : S.arkusz === 'mc-zamknij' ? arkMcZamknij() : arkPomoc(S.arkusz);
+    w.innerHTML = '<div class="zaslona" data-a="zamknij"></div><div class="arkusz' + (S.arkusz === 'wybor' || S.arkusz === 'wiele' || S.arkusz === 'karta' ? ' szeroki' : '') + (S.arkusz === 'karta' ? ' karta-ark' : '') + '" role="dialog" aria-modal="true">' + html + '</div>';
     w.hidden = false;
     przywroc(z);
   }
@@ -1957,7 +2244,18 @@ button.tw:hover{background:var(--wybrany)}
       'Dzień z pełnym Spisem i bez alarmów zatwierdza się sam o 6:00. Dni zatwierdzamy po kolei, od bilansu otwarcia.',
       '<b>Nadwyżka</b> (policzone więcej, niż jest na stanie) zwykle znaczy, że czeka nieprzyjęta dostawa — <b>Otwórz fakturę</b> i przyjmij ją, alarm zniknie sam. Gdy dostawy nie ma, zapisz nadwyżkę jako PW.',
       '<b>Skok RW</b> (ponad trzy razy więcej niż zwykle) to często pomyłka jednostki w Spisie. <b>Popraw liczbę</b> albo potwierdź, że <b>zgadza się</b>.',
-      'Poprawka zostaje przy RW z podpisem; wpisy zespołów w Spisie się nie zmieniają. Zatwierdza osoba z rolą Zakupy albo Sławek.']
+      'Poprawka zostaje przy RW z podpisem; wpisy zespołów w Spisie się nie zmieniają. Zatwierdza osoba z rolą Zakupy albo Sławek.'],
+    stany: ['Stany',
+      'Stan każdego towaru po wszystkich ruchach od bilansu otwarcia: bilans + przyjęcia − RW + PW. Wartość jest netto, po cenie średniej ważonej.',
+      'Cena średnia zmienia się przy każdym przyjęciu na stan; RW wycenia zużycie po tej cenie.',
+      'Zużycie z RW dnia odejmuje się po zatwierdzeniu: sam automat o 6:00 albo osoba z rolą Zakupy. Dopóki RW czeka, stany są wyższe o zużycie z tych dni — mówi o tym żółta ramka.',
+      'Stuknij towar, żeby zobaczyć jego kartę: każdy ruch z ilością, stanem po nim i ceną średnią.'],
+    miesiac: ['Miesiąc',
+      'Raport miesiąca dla Marii według wzoru z 11.12: stan na początek, przyjęcia, RW do zaksięgowania, PW i stan na koniec według grup towarów, koszty według grup oraz zakupy bez przyjęcia na stan.',
+      'Bilans kontrolny musi wyjść 0,00 zł, a RW w księdze musi się zgadzać z zatwierdzonymi dniami RW.',
+      'Na dole cztery zestawienia: rejestr przyjęć (FZ, PZ i korekty z dostawcą i kwotami faktury), RW dzienne, koszty z opisem zdarzenia i pojazdem oraz stan na koniec.',
+      'Miesiąc zamyka Sławek po zatwierdzeniu RW z ostatniego dnia. Zamknięcie zapisuje raport i blokuje okres: nikt już nie zmieni dokumentów, RW ani kosztów z tego miesiąca.',
+      'Grudzień 2026 to próba od bilansu z 14.12: zamknie ją korekta zerująca ZP 31.12, a księgujemy go jeszcze z FIRMINO.']
   };
   /* ── przyjęcie na stan i cofnięcie: potwierdzenie w arkuszu ── */
   function podsumujPrzyjecie(id) {
@@ -2163,6 +2461,15 @@ button.tw:hover{background:var(--wybrany)}
       });
       return;
     }
+    if (a === 'do-historii') {
+      var hid = Number(el.getAttribute('data-id'));
+      wykonaj(async function () {
+        var w = await baza.rpc('magazyn_do_historii', { p_dokument: hid });
+        toast('Do historii: ' + w.numer + ' (dostawa sprzed bilansu)');
+        await poZmianie();
+      });
+      return;
+    }
     if (a === 'koszty-pewne') { otworzArkusz('koszty-pewne'); return; }
     if (a === 'koszty-pewne-tak') {
       var lista = pewneKoszty().map(function (x) { return { id: x.d.id, opis: x.opis, pojazd: x.pojazd }; });
@@ -2246,12 +2553,34 @@ button.tw:hover{background:var(--wybrany)}
       });
       return;
     }
+    if (a === 'karta') {
+      var kk = el.getAttribute('data-k');
+      S.karta = { kod: kk }; otworzArkusz('karta');
+      wczytajKarte(kk).then(function () { if (S.arkusz === 'karta' && S.karta && S.karta.kod === kk) rysujArkusz(); });
+      return;
+    }
+    if (a === 'st-zakres') { S.stZakres = el.getAttribute('data-v'); render(); return; }
+    if (a === 'mc-m') { var mm = el.getAttribute('data-v'); if (!mm) return; wykonaj(async function () { await wczytajMiesiac(mm); render(); }); return; }
+    if (a === 'mc-widok') { S.mcWidok = el.getAttribute('data-v'); render(); return; }
+    if (a === 'mc-zamknij') { otworzArkusz('mc-zamknij'); return; }
+    if (a === 'mc-zamknij-tak') {
+      var mz = S.mc; if (!mz) return;
+      wykonaj(async function () {
+        var wz = await baza.rpc('magazyn_zamknij_miesiac', { p_miesiac: mz.miesiac, p_mimo: Number(mz.czeka && mz.czeka.dok) > 0 });
+        zamknijArkusz();
+        toast('Zamknięty ' + nazwaMies(wz.miesiac) + '. Raport zapisany, okres zablokowany.');
+        await wczytajMiesiac(mz.miesiac); render();
+      });
+      return;
+    }
     if (a === 'certyfikat') { otworzCertyfikat(); return; }
     if (a === 'cert-zapisz') { zapiszCertyfikat(); return; }
     if (a === 'ekran') {
       S.ekran = el.getAttribute('data-e'); render();
       if (S.ekran === 'slownik' && !S.sl) wczytajSlownik().then(render);
       if (S.ekran === 'rw') wczytajRw(S.rw && S.rw.dzien).then(render);
+      if (S.ekran === 'stany') wczytajStany().then(render);
+      if (S.ekran === 'miesiac') wczytajMiesiac(S.mc && S.mc.miesiac).then(render);
       return;
     }
     if (a === 'zakres') {
@@ -2360,6 +2689,7 @@ button.tw:hover{background:var(--wybrany)}
     if (f === 'szukaj') { S.szukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(function () { var l = $('.lewa'); if (l) l.innerHTML = wListaDok(); }, 150); return; }
     if (f === 'tw-szukaj') { S.twSzukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(function () { var b = $('[data-czesc="tw-lista"]'); if (b) b.innerHTML = wTowaryLista(); }, 150); return; }
     if (f === 'sl-szukaj') { S.slSzukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(odswiezSlownikCzesci, 150); return; }
+    if (f === 'st-szukaj') { S.stSzukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(function () { if (S.st) podmien('st-lista', '<div data-czesc="st-lista">' + wStLista() + '</div>'); }, 150); return; }
     if (f === 'rw-szukaj') { S.rwSzukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(function () { if (S.rw) podmien('rw-lista', '<div data-czesc="rw-lista">' + wRwLista(S.rw) + '</div>'); }, 150); return; }
     if (f === 'rw-ilosc' && S.rwArk) {
       S.rwArk.ilosc = el.value;
@@ -2371,6 +2701,7 @@ button.tw:hover{background:var(--wybrany)}
   document.addEventListener('change', function (ev) {
     var el = ev.target, f = el.getAttribute && el.getAttribute('data-f');
     if (f === 'sl-dost') { S.slDost = el.value; render(); return; }
+    if (f === 'st-grupa') { S.stGrupa = el.value; render(); return; }
     if (f === 'cert-klucz') { czytajPlikCert(el, 'klucz'); return; }
     if (f === 'cert-plik') { czytajPlikCert(el, 'plik'); }
   });
