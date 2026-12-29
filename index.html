@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Magazyn">
 <meta name="robots" content="noindex, nofollow">
-<meta name="magazyn-wersja" content="2026-12-20 08:46 · 9269099">
+<meta name="magazyn-wersja" content="2026-12-29 23:04 · 40a50ed">
 <title>Magazyn</title>
 <link rel="apple-touch-icon" href="ikona-180.png"><link rel="icon" type="image/png" href="ikona-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -441,6 +441,109 @@ button.tw:hover{background:var(--wybrany)}
   .st-tab .tw .n{white-space:normal;line-height:1.25;padding-block:6px}
   .st-tab .tw .n .kod{display:block;font-size:12px;margin:0 0 1px}
   .mk-tab .tw > :nth-child(4){padding-left:0}
+}
+
+/* 020 (30.12.2026): różnice przy przyjęciu, dostawy z WZ, protokół różnic, zużycie */
+.glowny.maly{height:40px;padding:0 14px;border-radius:12px;font-size:14px;gap:8px}
+.arkusz.wysoki{height:min(900px,100%)}
+.arkusz.wysoki .ark-tresc>*,.prot-ark .ark-tresc>*{flex-shrink:0}
+.ark-stopka>.info{flex:1 1 240px;align-self:center;font-size:13px;color:var(--tekst2)}
+.pole-d{height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--ramka2);background:var(--pow);min-width:0}
+.uw-t{color:var(--uwTekst);font-weight:700}
+.zdj-pas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.zdj{position:relative;width:96px;height:96px;border-radius:12px;overflow:hidden;border:1px solid var(--ramka2);background:var(--pow3);display:flex;align-items:center;justify-content:center}
+.zdj img{width:100%;height:100%;object-fit:cover;display:block}
+.zdj.bl{border-color:var(--blRamka)}
+.zdj-st{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;font-size:11px;font-weight:700;background:var(--zaslona);color:#fff;text-align:center}
+.zdj-x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:14px;background:var(--zaslona);color:#fff;display:flex;align-items:center;justify-content:center}
+.zdj-x svg{width:14px;height:14px}
+.zdj-dodaj{height:96px;min-width:110px;flex-direction:column;gap:6px}
+.zdj-duze{width:100%;height:auto;border-radius:14px}
+.rz-lista{border:1px solid var(--linia);border-radius:14px;overflow:hidden}
+.rz{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--linia);background:var(--pow)}
+.rz:last-child{border-bottom:0}
+.rz .n{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rz .sz{font-size:13px;color:var(--tekst2);overflow-wrap:anywhere}
+.rz .r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rz .akcje{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.rz.zam .n b{color:var(--tekst2)}
+.rz-akcje{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rz-akcje .drobne{flex:1 1 220px}
+.wz-zb{display:flex;flex-wrap:wrap;gap:8px}
+.wz-dost{display:flex;flex-direction:column;border:1px solid var(--linia);border-radius:14px;overflow:hidden}
+.wz-d{display:flex;flex-direction:column;gap:3px;padding:14px 16px;min-height:60px;border-bottom:1px solid var(--linia);background:var(--pow)}
+.wz-d:last-child{border-bottom:0}
+.wz-d b{font-size:16px}
+.wz-d .sz,.wz-w .sz{font-size:13px;color:var(--tekst2)}
+.wz-gora{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px}
+.wz-lista{border:1px solid var(--linia);border-radius:14px;overflow:hidden}
+.wz-w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--linia);background:var(--pow)}
+.wz-w:last-child{border-bottom:0}
+.wz-w.ma{background:var(--wybrany)}
+.wz-w .n{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wz-w .n b{font-size:15px;overflow-wrap:anywhere}
+.wz-w .kod{color:var(--tekst3);font-weight:700;margin-right:6px}
+.wz-il{display:flex;align-items:center;gap:8px}
+.wz-il input{width:104px;height:48px;padding:0 10px;border-radius:12px;border:1px solid var(--ramka2);background:var(--pow2);font-size:18px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.wz-il .jm{min-width:44px;font-size:13px;color:var(--tekst2)}
+.wz-w .link{grid-column:1/-1;justify-self:start;min-height:28px;font-size:13px}
+.wz-odrz{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:10px 12px;padding:8px 0 4px}
+.wz-odrz .pole:last-of-type{grid-column:1/-1}
+.wz-odrz .drobne{grid-column:1/-1}
+.wz-pol{display:flex;flex-direction:column;gap:10px}
+.wz-p{padding:12px 14px;border:1px solid var(--ramka);border-radius:14px;background:var(--pow);display:flex;flex-direction:column;gap:10px}
+.wz-p-g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+.wz-p .n{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wz-p .sz{font-size:13px;color:var(--tekst2)}
+.wz-p .kod{color:var(--tekst3);font-weight:700;margin-right:6px}
+.wz-p-l{display:flex;gap:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wz-p-l>span{display:flex;flex-direction:column;gap:2px;align-items:flex-end;font-weight:700}
+.protokol{display:flex;flex-direction:column;gap:14px;padding:18px;border:1px solid var(--linia);border-radius:14px;background:var(--pow);font-size:14px}
+.pr-tyt{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:16px}
+.pr-tyt span{font-size:13px;color:var(--tekst2)}
+.pr-strony{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pr-strony>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--linia);border-radius:10px}
+.pr-tab{overflow-x:auto}
+.pr-tab table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.pr-tab th,.pr-tab td{padding:7px 8px;border-bottom:1px solid var(--linia);text-align:left;vertical-align:top}
+.pr-tab th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tekst3)}
+.pr-tab .r{text-align:right;white-space:nowrap}
+.pr-tab .sz{color:var(--tekst2)}
+.pr-zdj{display:flex;flex-wrap:wrap;gap:10px}
+.pr-zdj img{width:180px;height:135px;object-fit:cover;border-radius:8px;border:1px solid var(--linia)}
+.pr-podpis{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;font-size:13px;color:var(--tekst2)}
+.pasek-zu .zu-nav{display:flex;align-items:center;gap:6px}
+.zu-tyt{min-width:150px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.zu-wykres{display:flex;align-items:flex-end;gap:4px;height:150px;padding:10px 12px 0;border:1px solid var(--linia);border-radius:14px;background:var(--pow)}
+.zu-s{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.zu-k{width:100%;max-width:38px;min-height:2px;border-radius:5px 5px 0 0;background:var(--wolne)}
+.zu-s.wstepne .zu-k{background:var(--pelne)}
+.zu-s.brak .zu-k,.zu-s.przed .zu-k{background:var(--ramka2)}
+.zu-s.przyszly .zu-k{background:transparent}
+.zu-s.przyszly .zu-d{opacity:.45}
+.zu-d{font-size:11px;color:var(--tekst3);padding-bottom:6px}
+.zu-leg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.zu-kw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:8px;background:var(--wolne)}
+.zu-kw.wstepne{background:var(--pelne)}
+.zu-kw.brak{background:var(--ramka2)}
+.tw.zu-tw{grid-template-columns:minmax(0,1fr) 120px 120px 80px 100px}
+.tw.zu-tw .kod{color:var(--tekst3);font-weight:700;margin-right:6px}
+@media (max-width:760px){
+  .tw.zu-tw{grid-template-columns:minmax(0,1fr) 92px 96px}
+  .tw.zu-tw .c{display:none}
+  .wz-gora,.pr-strony{grid-template-columns:minmax(0,1fr)}
+  .rz{grid-template-columns:minmax(0,1fr) auto}
+  .rz .akcje{grid-column:1/-1;justify-content:flex-start}
+  .zu-tyt{min-width:0}
+}
+@media print{
+  html.druk-prot body{background:#fff;color:#000}
+  html.druk-prot #app,html.druk-prot #toast,html.druk-prot .zaslona,html.druk-prot .ark-nag,html.druk-prot .ark-stopka{display:none!important}
+  html.druk-prot #warstwa{position:static!important;display:block!important;inset:auto!important;padding:0!important;background:#fff!important}
+  html.druk-prot .arkusz{position:static!important;width:auto!important;max-height:none!important;height:auto!important;border:0!important;box-shadow:none!important;background:#fff!important}
+  html.druk-prot .ark-tresc{overflow:visible!important;padding:0!important}
+  html.druk-prot .protokol{border:0;padding:0;background:#fff;color:#000}
+  html.druk-prot .protokol *{color:#000!important;background:transparent!important;border-color:#999!important}
 }
 
 </style>
@@ -947,11 +1050,20 @@ button.tw:hover{background:var(--wybrany)}
   function rodzajUstalony(d, dost) { return !!(d.prop || d.rodzaj === 'zakup' || (dost && dost.zr)); }
   // znacznik statusu na liście i w dokumencie
   function status(d, dost) {
+    if (d.typ === 'PZ' && d.zr === 'reczny') {                    // dostawa z WZ (020)
+      if (d.status === 'pominiety') return { tekst: 'WZ cofnięta', klasa: '' };
+      if (d.zb) return { tekst: 'WZ · rozliczona fakturą', klasa: 'ok' };
+      return { tekst: 'WZ · czeka na fakturę', klasa: 'moc' };
+    }
+    if (d.status === 'zakup' && d.pol) return { tekst: 'faktura za WZ', klasa: 'ok' };
+    if (d.status === 'przyjety' && d.roz > 0) return { tekst: (d.nr_mag || 'przyjęty') + ' · do korekty', klasa: 'uw' };
     if (d.status === 'nowy') {
       if (!rodzajUstalony(d, dost)) return { tekst: 'towar czy koszt?', klasa: 'uw', czeka: true };
       if (d.rodzaj === 'koszt') return { tekst: 'do opisania', klasa: 'uw', czeka: true };
       if (d.rodzaj === 'zakup') return { tekst: 'do zapisania', klasa: 'uw', czeka: true };
       if (d.otw > 0) return { tekst: 'do dopasowania · ' + d.otw, klasa: 'uw', czeka: true };
+      if (d.wz) return { tekst: 'do połączenia z WZ', klasa: 'moc', czeka: true };
+      if (d.roz > 0) return { tekst: 'do przyjęcia · mniej: ' + d.roz, klasa: 'moc', czeka: true };
       return { tekst: 'do przyjęcia', klasa: 'moc', czeka: true };
     }
     if (d.status === 'przyjety') return { tekst: d.nr_mag || 'przyjęty', klasa: 'ok' };
@@ -961,7 +1073,7 @@ button.tw:hover{background:var(--wybrany)}
     if (d.status === 'pominiety') return { tekst: 'pominięty', klasa: '' };
     return { tekst: d.status || '', klasa: '' };
   }
-  function kolor(d) { return d.status === 'firmino' || d.status === 'pominiety' ? 'var(--ramka2)' : d.rodzaj === 'koszt' ? 'var(--moc)' : d.rodzaj === 'zakup' ? 'var(--tekst3)' : 'var(--wolne)'; }
+  function kolor(d) { return d.status === 'firmino' || d.status === 'pominiety' ? 'var(--ramka2)' : d.rodzaj === 'koszt' ? 'var(--moc)' : d.rodzaj === 'zakup' || d.status === 'zakup' ? 'var(--tekst3)' : 'var(--wolne)'; }
 
   // filtr listy dokumentów: zakres (dozrobienia | wszystkie), rodzaj (wszystko | towar | koszt), szukaj (dostawca, numer, NIP)
   function filtruj(lista, dostawcy, f) {
@@ -1107,8 +1219,33 @@ button.tw:hover{background:var(--wybrany)}
       }
       return j;
     }
+    // pliki w Storage (020: zdjęcia WZ i różnic, kosz „magazyn”): wgranie i podpisany adres do podglądu (na godzinę)
+    function sciezkaPliku(kosz, sciezka) { return encodeURIComponent(kosz) + '/' + String(sciezka).split('/').map(encodeURIComponent).join('/'); }
+    async function plikWyslij(kosz, sciezka, blob, ponow) {
+      var tk = await token();
+      var r = await siec(url + '/storage/v1/object/' + sciezkaPliku(kosz, sciezka), { method: 'POST', cache: 'no-store',
+        headers: { apikey: klucz, Authorization: 'Bearer ' + tk, 'Content-Type': blob.type || 'image/jpeg', 'x-upsert': 'false', 'cache-control': '3600' }, body: blob });
+      if (r.status === 401 && ponow !== false) { await odswiez(); return plikWyslij(kosz, sciezka, blob, false); }
+      var j = await czytajOdp(r);
+      if (!r.ok) {
+        var b = new Error((j && (j.message || j.error)) || ('Zdjęcie nie doszło (' + r.status + ').'));
+        b.status = r.status; if (r.status === 401) b.sesja = true; if (r.status >= 500) b.siec = true;
+        throw b;
+      }
+      return j;
+    }
+    async function plikAdres(kosz, sciezka, ponow) {
+      var tk = await token();
+      var r = await siec(url + '/storage/v1/object/sign/' + sciezkaPliku(kosz, sciezka), { method: 'POST', cache: 'no-store',
+        headers: { apikey: klucz, Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 3600 }) });
+      if (r.status === 401 && ponow !== false) { await odswiez(); return plikAdres(kosz, sciezka, false); }
+      var j = await czytajOdp(r);
+      if (!r.ok || !j) return null;
+      var a = j.signedURL || j.signedUrl || '';
+      return a ? (/^https?:/.test(a) ? a : url + '/storage/v1' + (a.charAt(0) === '/' ? '' : '/') + a) : null;
+    }
     function prosba(login) { return publiczna('dysza-logowanie', { akcja: 'prosba', login: login }); }
-    return { sesja: function () { return sesja; }, zaloguj: zaloguj, prosba: prosba, wyloguj: wyloguj, rpc: rpc, funkcja: funkcja };
+    return { sesja: function () { return sesja; }, zaloguj: zaloguj, prosba: prosba, wyloguj: wyloguj, rpc: rpc, funkcja: funkcja, plikWyslij: plikWyslij, plikAdres: plikAdres };
   }
 
   glob.MagBaza = { supabase: supabase, czytaj: czytaj, pisz: pisz };
@@ -1153,7 +1290,9 @@ button.tw:hover{background:var(--wybrany)}
     blad: '', zajete: false, wybor: null, arkusz: null, cert: null,
     rw: null, rwBrak: '', rwSzukaj: '', rwArk: null,
     st: null, stBrak: '', stSzukaj: '', stGrupa: '', stZakres: 'stan', karta: null,
-    mc: null, mcBrak: '', mcWidok: 'przyj'
+    mc: null, mcBrak: '', mcWidok: 'przyj',
+    zu: null, zuBrak: '', zuWidok: 'dzien', zuDzien: null, zuSzukaj: '', zuGrupa: null, zuKlucz: '',
+    kor: null, wzDec: {}, roz: null, wzf: null, prot: null, rzArk: null, zdjecie: null
   };
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -1300,10 +1439,18 @@ button.tw:hover{background:var(--wybrany)}
     ostatniPin = 0;
     if (S.ja && S.ja.id !== j.id) wyczysc();
     S.ja = j; S.etap = 'app';
+    // link z maila albo zakładki: magazyn.dysza.app/#zuzycie, #rw, #stany, #miesiac, #slownik, #korekty (020)
+    var kotwica = String(location.hash || '').replace('#', '');
+    if (['zuzycie', 'rw', 'stany', 'miesiac', 'slownik'].indexOf(kotwica) >= 0) S.ekran = kotwica;
+    if (kotwica === 'korekty') { S.ekran = 'skrzynka'; S.zakres = 'korekty'; }
     okno.ukryj();
     render();
     await Promise.all([wczytajTowary(), wczytajSkrzynke(), wczytajTerminy(), wczytajRw(), wczytajKoszty()]);
     if (S.ekran === 'slownik') await wczytajSlownik();
+    if (S.ekran === 'zuzycie') await wczytajZuzycie();
+    if (S.ekran === 'stany') await wczytajStany();
+    if (S.ekran === 'miesiac') await wczytajMiesiac();
+    if (S.zakres === 'korekty') await wczytajKorekty();
     render();
     planuj(CO_ILE);
   }
@@ -1362,6 +1509,8 @@ button.tw:hover{background:var(--wybrany)}
     if (S.wybrany) zad.push(wczytajDokument(S.wybrany));
     if (S.sl || S.ekran === 'slownik') zad.push(wczytajSlownik());
     if (S.ekran === 'slownik' && S.slWidok === 'towary') zad.push(wczytajTowarySl());
+    if (S.zakres === 'korekty' || S.kor) zad.push(wczytajKorekty());
+    if (S.ekran === 'zuzycie') zad.push(wczytajZuzycie());
     await Promise.all(zad);
     render();
   }
@@ -1380,6 +1529,8 @@ button.tw:hover{background:var(--wybrany)}
       if (S.ekran === 'rw' && S.rw) await wczytajRw(S.rw.dzien);
       if (S.ekran === 'stany' && S.st) await wczytajStany();
       if (S.ekran === 'miesiac' && S.mc && S.mc.status !== 'zamkniety') await wczytajMiesiac(S.mc.miesiac);
+      if (S.ekran === 'zuzycie' && S.zu) await wczytajZuzycie();
+      if (S.zakres === 'korekty' && S.ekran === 'skrzynka') await wczytajKorekty();
       if (!S.arkusz) render();
     } else if (S.etap === 'app' && !S.arkusz) render();
     if (S.etap === 'app') planuj(CO_ILE);
@@ -1396,7 +1547,7 @@ button.tw:hover{background:var(--wybrany)}
     if (S.etap !== 'app') return;
     zastosujMotyw();
     var zap = zapamietaj();
-    var widok = S.ekran === 'slownik' ? wSlownik() : S.ekran === 'rw' ? wRw() : S.ekran === 'stany' ? wStany() : S.ekran === 'miesiac' ? wMiesiac() : wSkrzynka();
+    var widok = S.ekran === 'slownik' ? wSlownik() : S.ekran === 'rw' ? wRw() : S.ekran === 'stany' ? wStany() : S.ekran === 'miesiac' ? wMiesiac() : S.ekran === 'zuzycie' ? wZuzycie() : wSkrzynka();
     $('#app').innerHTML = wNaglowek() + (S.blad ? '<div class="komunikat" role="alert">' + esc(S.blad) + '</div>' : '') + widok;
     // telefon: zakładki przewijają się w bok — bieżąca zostaje na środku
     var akt = $('.zakl-dol [aria-pressed="true"]'), dol = akt && akt.closest('.zakl-dol');
@@ -1428,6 +1579,7 @@ button.tw:hover{background:var(--wybrany)}
       '<button role="tab" data-a="ekran" data-e="slownik" aria-pressed="' + (S.ekran === 'slownik') + '">Słownik' + (czeka ? '<span class="licz">' + czeka + '</span>' : '') + '</button>' +
       '<button role="tab" data-a="ekran" data-e="rw" aria-pressed="' + (S.ekran === 'rw') + '" data-test="zakl-rw">RW' + (rwCzeka() ? '<span class="licz">' + rwCzeka() + '</span>' : '') + '</button>' +
       '<button role="tab" data-a="ekran" data-e="stany" aria-pressed="' + (S.ekran === 'stany') + '" data-test="zakl-stany">Stany</button>' +
+      '<button role="tab" data-a="ekran" data-e="zuzycie" aria-pressed="' + (S.ekran === 'zuzycie') + '" data-test="zakl-zuzycie">Zużycie</button>' +
       '<button role="tab" data-a="ekran" data-e="miesiac" aria-pressed="' + (S.ekran === 'miesiac') + '" data-test="zakl-miesiac">Miesiąc</button></div>';
     var dzis = R.dzisWarszawa(), ja = S.ja || {};
     return '<header class="nag">' +
@@ -1446,14 +1598,16 @@ button.tw:hover{background:var(--wybrany)}
     var ks = S.sk && S.sk.ksef, kropka = ks && ks.blad ? 'var(--blTekst)' : 'var(--wolne)';
     var pewneN = prawa().koszty && kosztyOtwarte() ? pewneKoszty().length : 0;
     var pasek = '<div class="pasek pasek-skrzynki" data-widok="' + widok + '">' +
-      '<div class="seg"><button data-a="zakres" data-v="dozrobienia" aria-pressed="' + (S.zakres === 'dozrobienia') + '">Do zrobienia</button><button data-a="zakres" data-v="wszystkie" aria-pressed="' + (S.zakres === 'wszystkie') + '">Wszystkie</button></div>' +
+      '<div class="seg"><button data-a="zakres" data-v="dozrobienia" aria-pressed="' + (S.zakres === 'dozrobienia') + '">Do zrobienia</button><button data-a="zakres" data-v="wszystkie" aria-pressed="' + (S.zakres === 'wszystkie') + '">Wszystkie</button>' +
+        '<button data-a="zakres" data-v="korekty" aria-pressed="' + (S.zakres === 'korekty') + '" data-test="zakres-korekty">Do korekty' + (S.sk && S.sk.liczby && Number(S.sk.liczby.korekty) ? '<span class="licz">' + S.sk.liczby.korekty + '</span>' : '') + '</button></div>' +
       '<div class="seg"><button data-a="rodzaj" data-v="wszystko" aria-pressed="' + (S.rodzaj === 'wszystko') + '">Wszystko</button><button data-a="rodzaj" data-v="towar" aria-pressed="' + (S.rodzaj === 'towar') + '">Towar</button><button data-a="rodzaj" data-v="koszt" aria-pressed="' + (S.rodzaj === 'koszt') + '">Koszt</button></div>' +
       '<input class="szukaj" type="search" data-f="szukaj" placeholder="Szukaj faktury" value="' + esc(S.szukaj) + '" aria-label="Szukaj dokumentu">' +
       '<span class="odstep"></span>' +
       (pewneN ? '<button class="drugi maly" data-a="koszty-pewne" data-test="koszty-pewne">Opisz pewne · ' + pewneN + '</button>' : '') +
+      (mozeSlownik() && przyjeciaOtwarte() ? '<button class="glowny maly" data-a="wz-nowa" data-test="wz-nowa">' + IK.aparat + 'Dostawa z WZ</button>' : '') +
       '<button class="drugi maly" data-a="odswiez" data-test="ksef" title="' + esc(ks && ks.blad ? 'Ostatni błąd łącznika: ' + ks.blad : 'Łącznik KSeF pobiera faktury co 15 minut') + '"><span class="ksef"><span class="kropka" style="background:' + kropka + '"></span>KSeF ' + esc(ks ? R.godzina(ks.pobrano) : '—') + '</span>' + IK.odswiez + '</button>' +
       '<button class="ikona mala" data-a="pomoc" data-e="skrzynka" aria-label="Instrukcja">' + IK.info + '</button></div>';
-    var wiersze = wListaDok();
+    var wiersze = S.zakres === 'korekty' ? wListaKorekt() : wListaDok();
     return pasek + '<main class="tresc"><div class="dwa" data-widok="' + widok + '">' +
       '<section class="lewa" data-przewin="lista" aria-label="Dokumenty">' + wiersze + '</section>' +
       '<section class="prawa" data-przewin="dok-' + (S.wybrany || '') + '" aria-label="Dokument">' + (w ? wDokument(w) : '<p class="pusto">' + (S.sk ? 'Wybierz dokument z listy.' : '') + '</p>') + '</section></div></main>';
@@ -1475,6 +1629,7 @@ button.tw:hover{background:var(--wybrany)}
   }
 
   function wDokument(d0) {
+    if (jestWZ(d0)) return wDokumentWZ(d0);
     var d = S.dok[d0.id] ? Object.assign({}, d0, S.dok[d0.id]) : d0;
     var s = d.dostawca || dostawca(d.dost) || {};
     var naglowek = '<div class="szczeg-nag"><button class="ikona wstecz" data-a="wybierz" data-id="" aria-label="Wróć do listy">' + IK.wstecz + '</button>' +
@@ -1498,7 +1653,8 @@ button.tw:hover{background:var(--wybrany)}
     if (!pelny) srodek += '<div class="sekcja-t"><h3>Pozycje</h3></div>' + (S.dokBlad[d0.id] ? '<p class="komunikat">' + esc(S.dokBlad[d0.id]) + '</p>' : '<p class="ladowanie">Wczytuję pozycje…</p>');
     else if (towarowy) {
       var otw = pelny.pozycje.filter(function (p) { var t = stanPozycji(p).typ; return t === 'prop' || t === 'brak'; }).length;
-      srodek += '<div class="sekcja-t"><h3>Pozycje i dopasowanie do towarów</h3><span class="drobne" data-test="otwarte">' + (otw ? 'do potwierdzenia: ' + otw : 'wszystko dopasowane') + '</span></div>' + wPozycje(d, pelny.pozycje);
+      if (d.status === 'nowy' && pelny.wz && pelny.wz.jest) srodek += wPolaczenieWZ(d0.id, pelny);
+      srodek += '<div class="sekcja-t"><h3>Pozycje i dopasowanie do towarów</h3><span class="drobne" data-test="otwarte">' + (otw ? 'do potwierdzenia: ' + otw : 'wszystko dopasowane') + '</span></div>' + wPozycje(d, pelny.pozycje, pelny);
       var otwarte = przyjeciaOtwarte();
       var przedBo = !!(BO.od && d.dostawa && String(d.dostawa).slice(0, 10) < BO.od);
       var bezBo = BO.znany && !BO.od;
@@ -1512,6 +1668,16 @@ button.tw:hover{background:var(--wybrany)}
           ? '<button class="glowny" data-a="do-historii" data-id="' + d0.id + '" data-test="do-historii">Do historii</button></div>'
           : '<button class="glowny" data-a="przyjmij" data-id="' + d0.id + '" data-test="przyjmij"' + (otw || !otwarte || bezBo ? ' disabled' : '') + '>Przyjmij na stan' +
             (!otwarte ? ' · od ' + TERMINY.przyjecia : bezBo ? ' · po bilansie otwarcia' : '') + '</button></div>');
+      if (d.status === 'nowy' && pelny.wz && pelny.wz.jest) {
+        if (mozeSlownik()) stopka = '<div class="stopka"><span class="info" data-test="wz-pol-stopka">' + (otw ? 'Najpierw dopasuj pozycje (' + otw + '), potem połącz fakturę z WZ.'
+            : !otwarte ? 'Przyjęcia na stan od ' + TERMINY.przyjecia + ' (próba).' : 'Faktura za dostawy z WZ: połącz ją z WZ — towar już jest na stanie.') + '</span>' +
+          '<button class="glowny" data-a="wz-polacz" data-id="' + d0.id + '" data-test="wz-polacz"' + (otw || !otwarte ? ' disabled' : '') + '>Połącz z WZ i przyjmij</button></div>';
+      }
+      if (d.status === 'zakup' && pelny.wz_polaczone && pelny.wz_polaczone.length && mozeSlownik()) {
+        var dzisZ = d.kiedy && R.dzisWarszawa(Date.parse(d.kiedy)) === R.dzisWarszawa(Date.now());
+        stopka = '<div class="stopka"><span class="info">Faktura zbiorcza za WZ' + (d.nr_mag ? ' · korekta wartości ' + esc(d.nr_mag) : '') + '. Pomyłkę w połączeniu cofa ta sama osoba tego samego dnia albo Sławek.</span>' +
+          ((S.ja && S.ja.architekt) || dzisZ ? '<button class="drugi" data-a="cofnij" data-id="' + d0.id + '" data-test="cofnij">Cofnij połączenie</button>' : '') + '</div>';
+      }
       if (d.status === 'przyjety' && mozeSlownik()) {
         var dzis = d.kiedy && R.dzisWarszawa(Date.parse(d.kiedy)) === R.dzisWarszawa(Date.now());
         stopka = '<div class="stopka"><span class="info">Na stanie od ' + R.dataPl(d.dostawa) + ' jako ' + esc(d.nr_mag || '') + '. Pomyłkę cofa korekta KOR — ślad zostaje w historii.</span>' +
@@ -1532,6 +1698,7 @@ button.tw:hover{background:var(--wybrany)}
       }
       if (d.status === 'nowy' && d.rodzaj === 'zakup' && mozeRodzaj()) stopka = '<div class="stopka"><span class="info">Zakup wejdzie do raportu miesiąca bez ruchu na stanie.</span><button class="glowny" data-a="zakup-zapisz" data-id="' + d0.id + '" data-test="zakup-zapisz"' + (przyjeciaOtwarte() ? '' : ' disabled') + '>Zapisz zakup' + (przyjeciaOtwarte() ? '' : ' · od ' + TERMINY.przyjecia) + '</button></div>';
     }
+    srodek += wDodatkiDok(d, pelny);
     return '<article class="szczeg">' + naglowek + fakty + srodek + '</article>' + stopka;
   }
   /* ── koszty (013): opis zdarzenia, grupa z opisu, pojazd ── */
@@ -1615,6 +1782,7 @@ button.tw:hover{background:var(--wybrany)}
     if (d.status === 'firmino') return '<span class="etykieta">Dostawa sprzed 1.12.2026</span><b>Dokument jest w FIRMINO</b><span class="drobne">Do 31.12 zakupy prowadzi FIRMINO. Tutaj ta faktura uczy słownik: pozycje potwierdzone teraz dopasują się same na kolejnych fakturach.</span>';
     if (d.status === 'przyjety') return '<span class="etykieta">Przyjęte na stan</span><b>' + esc(d.nr_mag || '') + (d.kto ? ' · ' + esc(d.kto) : '') + (d.kiedy ? ', ' + esc(R.godzina(d.kiedy)) : '') + '</b>';
     if (d.status === 'koszt') return '<span class="etykieta">Koszt opisany</span><b>' + esc((d.koszt && d.koszt.opis) || '') + (d.koszt ? ' · ' + esc(d.koszt.grupa) : '') + '</b>';
+    if (d.status === 'zakup' && d.wz_polaczone && d.wz_polaczone.length) return '<span class="etykieta">Faktura zbiorcza za WZ</span><b>' + d.wz_polaczone.length + ' ' + odm(d.wz_polaczone.length, 'dostawa', 'dostawy', 'dostaw') + ' z WZ' + (d.kto ? ' · ' + esc(d.kto) : '') + (d.kiedy ? ', ' + esc(R.godzina(d.kiedy)) : '') + '</b><span class="drobne">Towar był na stanie z WZ; faktura poprawiła wartość po swoich cenach' + (d.nr_mag ? ' (' + esc(d.nr_mag) + ')' : '') + '.</span>';
     if (d.status === 'zakup') return '<span class="etykieta">Zakup bez przyjęcia na stan</span><b>' + esc(d.kto || '') + '</b>';
     return '<span class="etykieta">Status</span><b>' + esc(d.status) + '</b>';
   }
@@ -1654,14 +1822,15 @@ button.tw:hover{background:var(--wybrany)}
     var a = Math.abs(r), klasa = a <= 5 ? 'roznica-ok' : a <= 20 ? '' : 'roznica-uw';
     return ' <span class="' + klasa + '">' + (a < 0.05 ? '= FIRMINO' : (r > 0 ? '+' : '−') + R.liczba(a, 1) + '% wobec FIRMINO') + '</span>';
   }
-  function wPozycje(d, pozycje) {
-    var moze = mozeSlownik();
+  function wPozycje(d, pozycje, pelny) {
+    var moze = mozeSlownik(), mniej = moznaMniej(d, pelny);
     return '<div class="pozycje">' + pozycje.map(function (p, i) {
       var st = stanPozycji(p), nasz, akcje = '';
       var lewa = '<span class="dost"><b>' + esc(p.n) + '</b></span><span class="ilosc">' + R.liczba(p.il) + ' ' + esc(p.jm || '') + ' × ' + R.cena(p.cena) + '</span>';
       if (st.typ === 'slownik') {
         nasz = wTowarPrzel(st.kod, st.prz, p.il, p.jm, p.cena);
-        akcje = '<span class="chip ok">' + IK.ok + 'w słowniku</span>' + (moze ? '<button class="link" data-a="inny" data-i="' + i + '">Zmień</button>' : '');
+        akcje = wChipRoznicy(p) + '<span class="chip ok">' + IK.ok + 'w słowniku</span>' + (moze ? '<button class="link" data-a="inny" data-i="' + i + '">Zmień</button>' : '') +
+          (mniej && Number(p.il) > 0 && (p.dop === 'auto' || p.dop === 'ok') ? '<button class="drugi maly" data-a="przyjmuje" data-i="' + i + '" data-test="przyjmuje-' + i + '">' + (p.roz ? 'Zmień ilość' : 'Przyjmuję mniej') + '</button>' : '');
       } else if (st.typ === 'prop') {
         var pw = R.pewnosc(st.pew);
         nasz = wTowarPrzel(st.kod, st.prz, p.il, p.jm, p.cena);
@@ -1878,8 +2047,9 @@ button.tw:hover{background:var(--wybrany)}
       if (p.alarm === 'nadwyzka') {
         var f = p.fakt;
         var t = 'Policzone ' + rwIl(p.pol, jm) + ', a na stanie ' + rwIl(p.przed, jm) + ' (nadwyżka ' + rwIl(-p.rw, jm) + ').' +
-          (f ? ' W skrzynce czeka ' + esc(R.krotko ? R.krotko(f.dost) : f.dost) + ' ' + esc(f.nr) + ' z dostawą ' + R.dzienKr(f.dostawa) + '.' : ' Zwykle znaczy to, że czeka nieprzyjęta dostawa.');
+          (f ? ' W skrzynce czeka ' + esc(R.krotko ? R.krotko(f.dost) : f.dost) + ' ' + esc(f.nr) + ' z dostawą ' + R.dzienKr(f.dostawa) + '.' : ' Zwykle znaczy to, że czeka nieprzyjęta dostawa — faktura albo WZ.');
         if (f) akc += '<button class="glowny maly" data-a="rw-faktura" data-id="' + f.id + '">Otwórz fakturę</button>';
+        else if (moze && mozeSlownik()) akc += '<button class="glowny maly" data-a="wz-nowa" data-v="' + esc(r.dzien) + '" data-test="rw-wz-' + esc(p.kod) + '">Dostawa z WZ</button>';
         if (moze) akc += '<button class="drugi maly" data-a="rw-popraw" data-k="' + esc(p.kod) + '">Popraw liczbę</button>' +
           '<button class="drugi maly" data-a="rw-potw" data-k="' + esc(p.kod) + '" data-v="pw" data-test="rw-pw-' + esc(p.kod) + '">Nadwyżka jako PW</button>';
         return '<div class="alarm-k bl" data-test="rw-alarm-' + esc(p.kod) + '"><div><b>' + esc(p.n) + ': nadwyżka — brakuje przyjęcia?</b><p>' + t + '</p></div><div class="akcje">' + akc + '</div></div>';
@@ -2125,6 +2295,8 @@ button.tw:hover{background:var(--wybrany)}
     if (Number(c.koszt)) h.push(c.koszt + ' ' + odm(c.koszt, 'faktura kosztowa', 'faktury kosztowe', 'faktur kosztowych'));
     if (Number(c.zakup)) h.push(c.zakup + ' ' + odm(c.zakup, 'zakup bez przyjęcia', 'zakupy bez przyjęcia', 'zakupów bez przyjęcia'));
     if (rw.length) h.push('RW z ' + rw.length + ' ' + odm(rw.length, 'dnia', 'dni', 'dni') + ' bez zatwierdzenia (od ' + R.dzienKr(rw[0]) + ')');
+    if (Number(c.wz)) h.push(c.wz + ' ' + odm(c.wz, 'dostawa z WZ', 'dostawy z WZ', 'dostaw z WZ') + ' bez faktury');
+    if (Number(c.roznice)) h.push(c.roznice + ' ' + odm(c.roznice, 'różnica', 'różnice', 'różnic') + ' do korekty (' + R.zl(c.roznice_gr) + ')');
     if (!h.length) return '<div class="kontrola" data-test="mc-czeka"><span>' + (m.pelny ? 'Przed zamknięciem: wszystko rozliczone' : 'Na dziś wszystko rozliczone') + '</span><span class="kontrola-w">' + IK.ok + '</span></div>';
     return '<div class="alarm-k" data-test="mc-czeka"><div><b>' + (m.pelny ? 'Przed zamknięciem czeka' : 'Do rozliczenia w tym miesiącu (na dziś)') + '</b><p>' + h.join(' · ') + '.</p></div><div class="akcje">' +
       (Number(c.dok) && mozeRodzaj() ? '<button class="drugi maly" data-a="ekran" data-e="skrzynka">Skrzynka</button>' : '') +
@@ -2204,8 +2376,11 @@ button.tw:hover{background:var(--wybrany)}
     var z = zapamietaj();
     var html = S.arkusz === 'menu' ? arkMenu() : S.arkusz === 'koszty-pewne' ? arkKosztyPewne() : S.arkusz === 'opisy' ? arkOpisy() : S.arkusz === 'wybor' ? arkWybor() : S.arkusz === 'wiele' ? arkWiele() : S.arkusz === 'certyfikat' ? arkCertyfikat() : S.arkusz === 'przyjecie' ? arkPrzyjecie()
       : S.arkusz === 'rw-popraw' ? arkRwPopraw() : S.arkusz === 'rw-potw' ? arkRwPotw() : S.arkusz === 'rw-zatwierdz' ? arkRwZatwierdz()
-      : S.arkusz === 'karta' ? arkKarta() : S.arkusz === 'mc-zamknij' ? arkMcZamknij() : arkPomoc(S.arkusz);
-    w.innerHTML = '<div class="zaslona" data-a="zamknij"></div><div class="arkusz' + (S.arkusz === 'wybor' || S.arkusz === 'wiele' || S.arkusz === 'karta' ? ' szeroki' : '') + (S.arkusz === 'karta' ? ' karta-ark' : '') + '" role="dialog" aria-modal="true">' + html + '</div>';
+      : S.arkusz === 'karta' ? arkKarta() : S.arkusz === 'mc-zamknij' ? arkMcZamknij()
+      : S.arkusz === 'roznica' ? arkRoznica() : S.arkusz === 'dowiezione' ? arkDowiezione() : S.arkusz === 'strata' ? arkStrata()
+      : S.arkusz === 'protokol' ? arkProtokol() : S.arkusz === 'wz' ? arkWZ() : S.arkusz === 'wz-polacz' ? arkPolaczWZ() : S.arkusz === 'zdjecie' ? arkZdjecie()
+      : arkPomoc(S.arkusz);
+    w.innerHTML = '<div class="zaslona"' + (S.arkusz === 'wz' ? '' : ' data-a="zamknij"') + '></div><div class="arkusz' + (['wybor', 'wiele', 'karta', 'protokol', 'wz', 'zdjecie'].indexOf(S.arkusz) >= 0 ? ' szeroki' : '') + (S.arkusz === 'karta' ? ' karta-ark' : '') + (S.arkusz === 'wz' ? ' wysoki' : '') + (S.arkusz === 'protokol' ? ' prot-ark' : '') + '" role="dialog" aria-modal="true">' + html + '</div>';
     w.hidden = false;
     przywroc(z);
   }
@@ -2226,6 +2401,10 @@ button.tw:hover{background:var(--wybrany)}
       'Każda faktura czeka na decyzję: <b>towar</b> (przyjęcie na stan), <b>koszt</b> albo <b>zakup bez przyjęcia</b>. Towar i koszt zapamiętuję dla dostawcy, więc jego kolejne faktury przychodzą już z decyzją.',
       'Przy towarze każdą pozycję łączę z towarem ze Spisu. Propozycja ma pewność: wysoką, średnią albo niską. <b>Potwierdź</b>, wybierz <b>inny towar</b> albo oznacz <b>poza magazynem</b> — słownik zapamięta wybór na kolejne faktury.',
       '<b>Przyjmij na stan</b> działa, gdy wszystkie pozycje są dopasowane. Stan dostaje datę dostawy z faktury, numer FZ nadaję sam, a pozycje „poza magazynem” na stan nie wchodzą.',
+      '<b>Przyjmuję mniej</b> — gdy część dostawy nie nadaje się do przyjęcia (stłuczone jaja, ryba złej jakości): przy pozycji wpisz, ile przyjmujesz, wybierz powód i dodaj zdjęcie. Na stan wejdzie tyle, ile przyjmujesz, a różnica trafi do „Do korekty”.',
+      '<b>Do korekty</b> — różnice, które czekają na fakturę korygującą. <b>Protokół różnic</b> wyślesz dostawcy: wydruk, PDF albo tekst do maila. Korekta z KSeF zamknie różnicę sama, bez zmiany stanu. Gdy dowiozą brakujący towar — <b>Dowieźli</b>.',
+      '<b>Dostawa z WZ</b> — towar bez faktury (np. AMK: WZ codziennie, faktura raz w tygodniu). Wybierz dostawcę, zrób zdjęcie WZ i wpisz ilości. Towar od razu jest na stanie, po cenie z ostatniej faktury.',
+      'Gdy faktura za WZ przyjdzie z KSeF, zamiast „Przyjmij na stan” zobaczysz <b>Połącz z WZ i przyjmij</b>: zgodne pozycje się zamkną, ceny z faktury poprawią wartość, a różnice ilości rozstrzygniesz przy każdym towarze.',
       'Pomyłka? <b>Cofnij przyjęcie</b>: tego samego dnia może to zrobić osoba, która przyjęła, później Sławek. Cofnięcie robi korektę KOR, więc ślad zostaje, a faktura wraca do skrzynki.',
       'Dostawy sprzed 1.12.2026 są w FIRMINO („FIRMINO 2026”). Tu uczą słownik.',
       'Przyjęcia liczą się od bilansu otwarcia: w próbie to Spis z 13.12, od startu remanent z 31.12. Dostawa sprzed bilansu już w nim jest, więc na stan nie wchodzi.',
@@ -2250,6 +2429,12 @@ button.tw:hover{background:var(--wybrany)}
       'Cena średnia zmienia się przy każdym przyjęciu na stan; RW wycenia zużycie po tej cenie.',
       'Zużycie z RW dnia odejmuje się po zatwierdzeniu: sam automat o 6:00 albo osoba z rolą Zakupy. Dopóki RW czeka, stany są wyższe o zużycie z tych dni — mówi o tym żółta ramka.',
       'Stuknij towar, żeby zobaczyć jego kartę: każdy ruch z ilością, stanem po nim i ceną średnią.'],
+    zuzycie: ['Zużycie',
+      'Zużycie to RW dnia: stan przed + przyjęte tego dnia − policzone w wieczornym Spisie, wycenione po cenie średniej.',
+      '<b>Dzień</b> porównuję z tym samym dniem tydzień wcześniej, <b>Tydzień</b> (poniedziałek–niedziela) z poprzednim tygodniem, <b>Miesiąc</b> z poprzednim miesiącem.',
+      'Dni zatwierdzone liczę z księgi. Dni, których RW czeka, są <b>wstępne</b> — liczby mogą się jeszcze zmienić po poprawkach w RW.',
+      'Stuknij grupę, żeby zobaczyć towary, a towar — żeby otworzyć jego kartę. <b>CSV</b> zapisuje listę towarów do arkusza.',
+      'Codziennie rano mail „Zużycie” za wczoraj idzie do managera.'],
     miesiac: ['Miesiąc',
       'Raport miesiąca dla Marii według wzoru z 11.12: stan na początek, przyjęcia, RW do zaksięgowania, PW i stan na koniec według grup towarów, koszty według grup oraz zakupy bez przyjęcia na stan.',
       'Bilans kontrolny musi wyjść 0,00 zł, a RW w księdze musi się zgadzać z zatwierdzonymi dniami RW.',
@@ -2257,28 +2442,702 @@ button.tw:hover{background:var(--wybrany)}
       'Miesiąc zamyka Sławek po zatwierdzeniu RW z ostatniego dnia. Zamknięcie zapisuje raport i blokuje okres: nikt już nie zmieni dokumentów, RW ani kosztów z tego miesiąca.',
       'Grudzień 2026 to próba od bilansu z 14.12: zamknie ją korekta zerująca ZP 31.12, a księgujemy go jeszcze z FIRMINO.']
   };
+
+  /* ═══════════ 020 (30.12.2026): różnice przy przyjęciu, dostawy z WZ, protokół różnic, zużycie ═══════════ */
+  var POWODY = [['uszkodzony', 'Uszkodzony'], ['jakosc', 'Zła jakość'], ['brak', 'Brak w dostawie'], ['inne', 'Inny powód']];
+  var POWOD_TXT = { uszkodzony: 'uszkodzony', jakosc: 'zła jakość', brak: 'brak w dostawie', inne: 'inny powód', wz: 'na fakturze więcej niż na WZ' };
+  var JAK_TXT = { korekta: 'zamknięta korektą', dowiezione: 'dowiezione', faktura: 'rozliczona fakturą', strata: 'strata', na_stan: 'dopisane na stan', bilans: 'przed bilansem' };
+  IK.aparat = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  IK.druk = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H4v-7h16v7h-3"/><path d="M7 14h10v6H7z"/></svg>';
+  function powodTxt(p) { return POWOD_TXT[p] || p || ''; }
+  function ilJ(x, jm) { return R.liczba(x, 3) + ' ' + esc(jm || ''); }
+  function dodajDni(iso, n) { var d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function jestWZ(d) { return !!(d && d.typ === 'PZ' && d.zr === 'reczny'); }
+  function fakturaDoWZ(d) { return !!(d && ['FV', 'FZAG', 'R'].indexOf(d.typ) >= 0); }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); crypto.getRandomValues(b); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join('');
+    return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  }
+
+  /* ── zdjęcia: z aparatu albo z biblioteki iPada, zmniejszone do 1600 px (JPEG), do kosza „magazyn” ── */
+  function zmniejsz(plik) {
+    return new Promise(function (ok, nie) {
+      var u = URL.createObjectURL(plik), img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1600 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        c.toBlob(function (b) { if (b) ok(b); else nie(new Error('Nie udało się zapisać zdjęcia.')); }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(u); nie(new Error('Tego pliku nie umiem otworzyć jako zdjęcia.')); };
+      img.src = u;
+    });
+  }
+  async function wgrajZdjecia(lista, katalog, input, rysuj) {
+    var pliki = Array.prototype.slice.call(input.files || []); input.value = '';
+    for (var i = 0; i < pliki.length && lista.length < 8; i++) {
+      var z = { id: uuid(), stan: 'wysyla', url: '' };
+      lista.push(z); rysuj();
+      try {
+        var b = await zmniejsz(pliki[i]);
+        z.url = URL.createObjectURL(b);
+        z.sciezka = katalog + '/' + R.dzisWarszawa().slice(0, 7) + '/' + z.id + '.jpg';
+        rysuj();
+        await baza.plikWyslij('magazyn', z.sciezka, b);
+        z.stan = 'ok';
+      } catch (e) { if (koniecSesji(e)) return; z.stan = 'blad'; z.blad = R.tekstBledu(e); }
+      rysuj();
+    }
+  }
+  function zdjeciaGotowe(lista) { return (lista || []).filter(function (z) { return z.stan === 'ok'; }).map(function (z) { return z.sciezka; }); }
+  function zdjeciaWToku(lista) { return (lista || []).some(function (z) { return z.stan === 'wysyla'; }); }
+  function wZdjecia(lista, f) {
+    return '<div class="zdj-pas" data-czesc="' + f + '-pas">' + (lista || []).map(function (z, i) {
+      return '<div class="zdj' + (z.stan === 'blad' ? ' bl' : '') + '">' + (z.url ? '<img src="' + esc(z.url) + '" alt="">' : '') +
+        (z.stan !== 'ok' ? '<span class="zdj-st">' + (z.stan === 'wysyla' ? 'wysyłam…' : 'nie doszło') + '</span>' : '') +
+        '<button class="zdj-x" data-a="zdj-x" data-f="' + f + '" data-i="' + i + '" aria-label="Usuń zdjęcie">' + IK.x + '</button></div>';
+    }).join('') +
+      ((lista || []).length < 8 ? '<label class="drugi plik zdj-dodaj">' + IK.aparat + 'Zdjęcie<input type="file" accept="image/*" multiple data-f="' + f + '" data-test="' + f + '" aria-label="Dodaj zdjęcie"></label>' : '') + '</div>';
+  }
+  // zapisane zdjęcia dokumentu: podpisany adres z Storage (na godzinę), pobierany raz
+  var ADRESY = {};
+  function adresyZdjec(pliki) {
+    var brak = (pliki || []).filter(function (p) { return !Object.prototype.hasOwnProperty.call(ADRESY, p.sciezka); });
+    if (!brak.length) return;
+    brak.forEach(function (p) { ADRESY[p.sciezka] = null; });
+    Promise.all(brak.map(function (p) {
+      return baza.plikAdres('magazyn', p.sciezka).then(function (u) { ADRESY[p.sciezka] = u || ''; }, function () { ADRESY[p.sciezka] = ''; });
+    })).then(function () { if (!S.arkusz || S.arkusz === 'protokol') { if (S.arkusz) rysujArkusz(); else render(); } });
+  }
+  function wPlikiDok(pliki) {
+    if (!pliki || !pliki.length) return '';
+    adresyZdjec(pliki);
+    return '<div class="sekcja-t"><h3>Zdjęcia</h3><span class="drobne">' + pliki.length + '</span></div><div class="zdj-pas" data-test="zdjecia-dok">' +
+      pliki.map(function (p) {
+        var u = ADRESY[p.sciezka];
+        return '<button class="zdj" data-a="zdj-pokaz" data-s="' + esc(p.sciezka) + '" aria-label="Pokaż zdjęcie">' + (u ? '<img src="' + esc(u) + '" alt="">' : '<span class="zdj-st">' + (u === '' ? 'brak podglądu' : 'wczytuję…') + '</span>') + '</button>';
+      }).join('') + '</div>';
+  }
+  function arkZdjecie() {
+    var u = ADRESY[S.zdjecie] || '';
+    return arkNag('Zdjęcie', '') + '<div class="ark-tresc">' + (u ? '<img class="zdj-duze" src="' + esc(u) + '" alt="Zdjęcie">' : '<p class="pusto">Brak podglądu.</p>') + '</div>' +
+      '<div class="ark-stopka"><button class="drugi" data-a="zamknij">Zamknij</button></div>';
+  }
+
+  /* ── 1. „Przyjmuję: N” przy pozycji faktury (przed przyjęciem na stan) ── */
+  function moznaMniej(d, pelny) { return d.status === 'nowy' && d.rodzaj === 'towar' && fakturaDoWZ(d) && mozeSlownik() && !(pelny && pelny.wz && pelny.wz.jest); }
+  function otworzRoznice(i) {
+    var d = S.dok[S.wybrany], p = d && d.pozycje[i]; if (!p) return;
+    var r = p.roz && p.roz.status === 'szkic' ? p.roz : null;
+    S.roz = { poz: p.id, n: p.n, jm: p.jm, il: Number(p.il), cena: p.cena, w: Number(p.w), kod: stanPozycji(p).kod,
+      przyj: r ? String(r.il_przyj).replace('.', ',') : '', powod: r ? r.powod : '', opis: r ? r.opis || '' : '', zdjecia: [], jest: !!r };
+    otworzArkusz('roznica');
+  }
+  function rozIlosc() { var z = S.roz || {}, l = liczbaRw(z.przyj); return l == null || l >= z.il ? null : l; }
+  function rozGotowa() { var z = S.roz || {}; return rozIlosc() != null && !!z.powod && (z.powod !== 'inne' || !!String(z.opis || '').trim()) && !zdjeciaWToku(z.zdjecia); }
+  function wRozRoznica() {
+    var z = S.roz || {}, l = rozIlosc(), b = z.il - (l == null ? z.il : l);
+    return '<span class="w" data-czesc="roz-roznica" data-test="roz-roznica">' + (l == null ? (liczbaRw(z.przyj) != null ? 'Wpisz mniej niż ' + ilJ(z.il, z.jm) + '.' : '—')
+      : ilJ(b, z.jm) + ' · ' + R.zl(Math.round(b * z.w / z.il)) + ' netto do korekty') + '</span>';
+  }
+  function arkRoznica() {
+    var z = S.roz || {};
+    var t = towar(z.kod);
+    return arkNag('Przyjmuję mniej', esc(z.n) + (t ? ' · ' + esc(t.n) : '')) +
+      '<div class="ark-tresc"><div class="cert-wiersze">' +
+        '<div class="cw"><span class="etykieta">Na fakturze</span><span class="w">' + ilJ(z.il, z.jm) + ' × ' + R.cena(z.cena) + '</span><span></span></div>' +
+        '<label class="cw"><span class="etykieta">Przyjmuję</span><span class="w"><input class="pole-l" data-f="roz-il" data-test="roz-il" inputmode="decimal" autocomplete="off" value="' + esc(z.przyj) + '" aria-label="Przyjmuję"> ' + esc(z.jm) + '</span><span></span></label>' +
+        '<div class="cw"><span class="etykieta">Różnica</span>' + wRozRoznica() + '<span></span></div></div>' +
+      '<div class="pole"><span>Powód</span><div class="seg zawijany" role="group">' + POWODY.map(function (x) {
+        return '<button data-a="roz-powod" data-v="' + x[0] + '" aria-pressed="' + (z.powod === x[0]) + '" data-test="roz-powod-' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+      '<label class="pole"><span>Opis dla dostawcy' + (z.powod === 'inne' ? '' : ' (nieobowiązkowy)') + '</span><input data-f="roz-opis" data-test="roz-opis" maxlength="200" autocomplete="off" placeholder="np. 20 stłuczonych jajek" value="' + esc(z.opis) + '"></label>' +
+      '<div class="pole"><span>Zdjęcia</span>' + wZdjecia(z.zdjecia, 'roz-zdj') + '</div>' +
+      '<p class="drobne">Na stan wejdzie tyle, ile przyjmujesz. Różnica trafi do „Do korekty” z protokołem dla dostawcy, a faktura korygująca z KSeF zamknie ją sama — bez zmiany stanu.</p></div>' +
+      '<div class="ark-stopka">' + (z.jest ? '<button class="drugi" data-a="roz-calosc" data-test="roz-calosc">Przyjmuję całość</button><span class="odstep"></span>' : '') +
+        '<button class="drugi" data-a="zamknij">Anuluj</button><button class="glowny" data-a="roz-zapisz" data-test="roz-zapisz"' + (rozGotowa() && !S.zajete ? '' : ' disabled') + '>Zapisz różnicę</button></div>';
+  }
+  function wChipRoznicy(p) {
+    var r = p.roz; if (!r) return '';
+    return '<span class="chip uw" data-test="roz-chip">' + (r.status === 'szkic' ? 'przyjmuję ' : 'przyjęte ') + R.liczba(r.il_przyj, 3) + ' z ' + R.liczba(r.il_dok, 3) +
+      ' · ' + esc(powodTxt(r.powod)) + (r.zdjecia ? ' · ' + IK.aparat.replace('width="18" height="18"', 'width="13" height="13"') : '') + '</span>';
+  }
+
+  /* ── różnice dokumentu: lista, protokół, dowiezione, strata ── */
+  function wRozniceDok(d, pelny) {
+    var lista = (pelny && pelny.roznice) || [];
+    var czynne = lista.filter(function (r) { return r.status === 'czeka' || r.status === 'zamknieta'; });
+    if (!czynne.length) return '';
+    var wiersze = czynne.map(function (r) {
+      var t = towar(r.kod), otw = Number(r.otw), czeka = r.status === 'czeka';
+      var co = czeka ? (r.il_fakt != null && Number(r.il_fakt) !== Number(r.il_dok) && !r.wz ? '' : '') : '';
+      return '<div class="rz' + (czeka ? '' : ' zam') + '" data-test="rz-' + esc(r.kod) + '">' +
+        '<span class="n"><b>' + esc(t ? t.n : r.kod) + '</b><span class="sz">' + (r.wz ? esc(r.wz) + ' · ' : '') + 'przyjęte ' + ilJ(r.il_przyj, r.jm) + ' z ' + ilJ(r.il_fakt != null ? r.il_fakt : r.il_dok, r.jm) +
+          ' · ' + esc(powodTxt(r.powod)) + (r.opis ? ' · „' + esc(r.opis) + '”' : '') + co + '</span></span>' +
+        '<span class="r">' + (czeka ? '<b>' + ilJ(otw, r.jm) + '</b><span class="sz">' + R.zl(Math.round(otw * Number(r.cena) * 100)) + '</span>'
+          : '<span class="chip ok">' + esc(JAK_TXT[r.jak] || 'zamknięta') + (r.korekta ? ' · ' + esc(r.korekta) : '') + '</span>') + '</span>' +
+        '<span class="akcje">' + (czeka && mozeSlownik() ? '<button class="drugi maly" data-a="rz-dowiezione" data-id="' + r.id + '" data-test="rz-dowiezione-' + esc(r.kod) + '">Dowieźli</button>' : '') +
+          (czeka && S.ja && S.ja.architekt ? '<button class="drugi maly" data-a="rz-strata" data-id="' + r.id + '" data-test="rz-strata-' + esc(r.kod) + '">Strata</button>' : '') + '</span></div>';
+    }).join('');
+    var czeka = czynne.filter(function (r) { return r.status === 'czeka'; });
+    var suma = czeka.reduce(function (a, r) { return a + Math.round(Number(r.otw) * Number(r.cena) * 100); }, 0);
+    return '<div class="sekcja-t"><h3>Różnice z dostawcą</h3><span class="drobne" data-test="rz-podsum">' + (czeka.length ? 'czeka na korektę: ' + czeka.length + ' · ' + R.zl(suma) : 'wszystkie zamknięte') + '</span></div>' +
+      '<div class="rz-lista">' + wiersze + '</div>' +
+      '<div class="rz-akcje"><button class="drugi" data-a="protokol" data-id="' + d.id + '" data-test="protokol">' + IK.druk + 'Protokół różnic</button>' +
+        '<span class="drobne">Wyślij dostawcy z prośbą o fakturę korygującą. Gdy przyjdzie z KSeF, różnica zamknie się sama.</span></div>';
+  }
+  function arkDowiezione() {
+    var z = S.rzArk || {}, l = liczbaRw(z.il), ok = l != null && l > 0 && l <= z.otw + 0.0005 && z.dzien && z.dzien <= R.dzisWarszawa();
+    return arkNag('Dowieźli brakujący towar', esc(z.n)) +
+      '<div class="ark-tresc"><div class="cert-wiersze">' +
+        '<div class="cw"><span class="etykieta">Brakowało</span><span class="w">' + ilJ(z.otw, z.jm) + '</span><span></span></div>' +
+        '<label class="cw"><span class="etykieta">Dowieźli</span><span class="w"><input class="pole-l" data-f="rz-il" data-test="rz-il" inputmode="decimal" autocomplete="off" value="' + esc(z.il) + '" aria-label="Dowieźli"> ' + esc(z.jm) + '</span><span></span></label>' +
+        '<label class="cw"><span class="etykieta">Dzień</span><span class="w"><input type="date" class="pole-d" data-f="rz-dzien" data-test="rz-dzien" max="' + R.dzisWarszawa() + '" value="' + esc(z.dzien) + '" aria-label="Dzień dowiezienia"></span><span></span></label></div>' +
+      '<p class="drobne">Towar wejdzie na stan w tym dniu po cenie z faktury. Różnica zamknie się, gdy dowiozą wszystko.</p></div>' +
+      '<div class="ark-stopka"><button class="drugi" data-a="zamknij">Anuluj</button><button class="glowny" data-a="rz-dowiezione-tak" data-test="rz-dowiezione-tak"' + (ok && !S.zajete ? '' : ' disabled') + '>Przyjmij na stan</button></div>';
+  }
+  function arkStrata() {
+    var z = S.rzArk || {};
+    return arkNag('Zamknąć różnicę jako stratę?', esc(z.n) + ' · ' + ilJ(z.otw, z.jm)) +
+      '<div class="ark-tresc"><label class="pole"><span>Uwagi</span><input data-f="rz-uwagi" data-test="rz-uwagi" maxlength="200" autocomplete="off" placeholder="np. dostawca odmówił korekty" value="' + esc(z.uwagi || '') + '"></label>' +
+      '<p class="drobne">Stan się nie zmieni (tego towaru nie przyjęliśmy). Różnica zniknie z „Do korekty” i zostanie w historii jako strata.</p></div>' +
+      '<div class="ark-stopka"><button class="drugi" data-a="zamknij">Anuluj</button><button class="glowny" data-a="rz-strata-tak" data-test="rz-strata-tak"' + (S.zajete ? ' disabled' : '') + '>Zamknij jako stratę</button></div>';
+  }
+
+  /* ── protokół różnic dla dostawcy ── */
+  async function otworzProtokol(id) {
+    S.prot = { id: id, dane: null, blad: '' };
+    otworzArkusz('protokol');
+    try { S.prot.dane = await baza.rpc('magazyn_protokol', { p_dokument: id }); }
+    catch (e) { if (koniecSesji(e)) return; S.prot.blad = R.tekstBledu(e); }
+    if (S.arkusz === 'protokol') rysujArkusz();
+  }
+  function protokolTekst(p) {
+    var d = p.dokument || {}, L = [];
+    L.push('Protokół różnic w dostawie');
+    L.push('Odbiorca: ' + p.firma.nazwa + ', ' + p.firma.adres + ', NIP ' + p.firma.nip);
+    L.push('Dostawca: ' + (p.dostawca.nazwa || '') + (p.dostawca.nip ? ', NIP ' + p.dostawca.nip : ''));
+    L.push((d.typ === 'PZ' ? 'WZ ' : 'Faktura ') + d.nr + ' z ' + R.dataPl(d.wyst) + (d.ksef ? ' (KSeF ' + d.ksef + ')' : '') + ', dostawa ' + R.dataPl(d.dostawa));
+    var suma = 0;
+    (p.pozycje || []).forEach(function (x, i) {
+      suma += Number(x.w) || 0;
+      L.push((i + 1) + '. ' + x.pn + ' — na dokumencie ' + R.liczba(x.il_dok, 3) + ' ' + x.jm + ', przyjęto ' + R.liczba(x.il_przyj, 3) + ' ' + x.jm +
+        ', różnica ' + R.liczba(x.roznica, 3) + ' ' + x.jm + ' × ' + R.cena(x.cena) + ' = ' + R.zl(x.w) + ' (' + powodTxt(x.powod) + (x.opis ? ': ' + x.opis : '') + ')' + (x.wz ? ' — ' + x.wz : ''));
+    });
+    L.push('Razem: ' + R.zl(suma) + ' netto.');
+    L.push('Prosimy o fakturę korygującą na tę różnicę albo dowiezienie brakującego towaru.');
+    L.push((p.kto || '') + ', ' + R.dataPl(p.dzis));
+    return L.join('\n');
+  }
+  function arkProtokol() {
+    var z = S.prot || {}, p = z.dane;
+    if (!p) return arkNag('Protokół różnic', '') + '<div class="ark-tresc">' + (z.blad ? '<p class="komunikat" role="alert">' + esc(z.blad) + '</p>' : '<p class="ladowanie">Przygotowuję protokół…</p>') + '</div>';
+    var d = p.dokument || {}, suma = (p.pozycje || []).reduce(function (a, x) { return a + (Number(x.w) || 0); }, 0);
+    adresyZdjec(p.pliki);
+    var wiersze = (p.pozycje || []).map(function (x, i) {
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(x.pn) + '</b><br><span class="sz">' + esc(powodTxt(x.powod)) + (x.opis ? ': ' + esc(x.opis) : '') + (x.wz ? ' · ' + esc(x.wz) : '') + '</span></td><td>' + esc(x.jm) + '</td><td class="r">' + R.liczba(x.il_dok, 3) + '</td><td class="r">' + R.liczba(x.il_przyj, 3) +
+        '</td><td class="r"><b>' + R.liczba(x.roznica, 3) + '</b></td><td class="r">' + R.cena(x.cena) + '</td><td class="r">' + R.zl(x.w) + '</td></tr>';
+    }).join('');
+    var zdj = (p.pliki || []).map(function (f) { var u = ADRESY[f.sciezka]; return u ? '<img src="' + esc(u) + '" alt="">' : ''; }).join('');
+    return arkNag('Protokół różnic', esc(R.nazwaDostawcy({ s: p.dostawca.skrot, n: p.dostawca.nazwa })) + ' · ' + esc(d.nr)) +
+      '<div class="ark-tresc"><div class="protokol" data-test="protokol-tresc">' +
+        '<div class="pr-tyt"><b>PROTOKÓŁ RÓŻNIC W DOSTAWIE</b><span>' + esc(R.dataPl(p.dzis)) + '</span></div>' +
+        '<div class="pr-strony"><div><span class="etykieta">Odbiorca</span><b>' + esc(p.firma.nazwa) + '</b><span>' + esc(p.firma.adres) + '</span><span>NIP ' + esc(p.firma.nip) + '</span></div>' +
+          '<div><span class="etykieta">Dostawca</span><b>' + esc(p.dostawca.nazwa || '') + '</b>' + (p.dostawca.nip ? '<span>NIP ' + esc(p.dostawca.nip) + '</span>' : '') + '</div></div>' +
+        '<p>' + (d.typ === 'PZ' ? 'Dokument WZ ' : 'Faktura ') + '<b>' + esc(d.nr) + '</b> z ' + R.dataPl(d.wyst) + (d.ksef ? ', numer KSeF ' + esc(d.ksef) : '') + '. Dostawa: ' + R.dataPl(d.dostawa) + '.</p>' +
+        '<div class="pr-tab"><table><thead><tr><th>Lp.</th><th>Towar i powód</th><th>J.m.</th><th class="r">Na dokumencie</th><th class="r">Przyjęto</th><th class="r">Różnica</th><th class="r">Cena netto</th><th class="r">Wartość netto</th></tr></thead>' +
+          '<tbody>' + (wiersze || '<tr><td colspan="8">Brak różnic.</td></tr>') + '</tbody></table></div>' +
+        '<p><b>Razem do korekty: ' + R.zl(suma) + ' netto.</b> Prosimy o fakturę korygującą na tę różnicę albo dowiezienie brakującego towaru.</p>' +
+        (zdj ? '<div class="pr-zdj">' + zdj + '</div>' : '') +
+        '<div class="pr-podpis"><span>Przyjmujący: ' + esc(p.kto || '') + '</span><span>Dostawca: ………………………</span></div>' +
+      '</div></div>' +
+      '<div class="ark-stopka"><button class="drugi" data-a="prot-kopiuj" data-test="prot-kopiuj">' + IK.kopiuj + 'Kopiuj tekst</button><span class="odstep"></span>' +
+        '<button class="drugi" data-a="zamknij">Zamknij</button><button class="glowny" data-a="prot-drukuj" data-test="prot-drukuj">' + IK.druk + 'Drukuj albo PDF</button></div>';
+  }
+
+  /* ── 2. dostawa z WZ ── */
+  async function otworzWZ(dzien) {
+    S.wzf = { krok: 'dostawca', dostawcy: null, szukajD: '', dost: null, dostN: '', dzien: dzien || R.dzisWarszawa(), numer: '', uwagi: '',
+      towary: null, il: {}, ilwz: {}, odrz: {}, powod: {}, opis: {}, dodane: [], szukaj: '', zdjecia: [], blad: '' };
+    otworzArkusz('wz');
+    try { S.wzf.dostawcy = await baza.rpc('magazyn_wz_dostawcy', {}); }
+    catch (e) { if (koniecSesji(e)) return; S.wzf.blad = R.tekstBledu(e); }
+    if (S.arkusz === 'wz') rysujArkusz();
+  }
+  async function wybierzDostawceWZ(id) {
+    var f = S.wzf; if (!f) return;
+    var s = (f.dostawcy || []).filter(function (x) { return x.id === id; })[0];
+    f.dost = id; f.dostN = s ? s.n : ''; f.krok = 'pozycje'; f.towary = null; rysujArkusz();
+    try { f.towary = await baza.rpc('magazyn_wz_towary', { p_dostawca: id }); }
+    catch (e) { if (koniecSesji(e)) return; f.blad = R.tekstBledu(e); }
+    if (S.arkusz === 'wz') rysujArkusz();
+  }
+  function wzKlucz(t) { return t.kod + '|' + R.norm(t.n) + '|' + (t.jm || ''); }
+  function wzWiersze() { var f = S.wzf || {}; return (f.towary || []).concat(f.dodane || []); }
+  function wzPozycje() {
+    var f = S.wzf || {}, out = [];
+    wzWiersze().forEach(function (t) {
+      var k = wzKlucz(t), il = liczbaRw(f.il[k]), wz = f.odrz[k] ? liczbaRw(f.ilwz[k]) : null;
+      if (il == null && wz == null) return;
+      il = il == null ? 0 : il;
+      out.push({ k: k, t: t, il: il, il_wz: wz != null && wz > il ? wz : il, powod: f.powod[k] || '', opis: f.opis[k] || '' });
+    });
+    return out;
+  }
+  function wzSprawdz() {
+    var p = wzPozycje(), bl = '';
+    if (!p.length) bl = 'Wpisz ilość przy co najmniej jednej pozycji.';
+    p.forEach(function (x) { if (!bl && x.il < x.il_wz && !x.powod) bl = 'Przy „' + x.t.n + '” wybierz powód, czemu przyjmujesz mniej niż na WZ.'; });
+    p.forEach(function (x) { if (!bl && x.powod === 'inne' && x.il < x.il_wz && !String(x.opis).trim()) bl = 'Przy „' + x.t.n + '” dopisz, co się stało.'; });
+    if (!bl && !(p.some(function (x) { return x.il > 0; }) || p.some(function (x) { return x.il_wz > 0; }))) bl = 'Wpisz ilość przy co najmniej jednej pozycji.';
+    if (!bl && zdjeciaWToku(S.wzf.zdjecia)) bl = 'Czekam, aż zdjęcie dojdzie…';
+    return { pozycje: p, blad: bl };
+  }
+  function wWzSuma() {
+    var s = wzSprawdz(), w = s.pozycje.reduce(function (a, x) { return a + Math.round(x.il * Number(x.t.cena || 0) * 100); }, 0);
+    var roz = s.pozycje.filter(function (x) { return x.il < x.il_wz; }).length;
+    return '<span class="info" data-czesc="wz-suma" data-test="wz-suma">' + (s.pozycje.length ? s.pozycje.length + ' ' + odm(s.pozycje.length, 'pozycja', 'pozycje', 'pozycji') + ' · ' + R.zl(w) + ' netto (ceny z ostatniej faktury)' +
+      (roz ? ' · mniej niż na WZ: ' + roz : '') : 'Wpisz, co przyszło.') + (s.blad && s.pozycje.length ? '<br><span class="uw-t">' + esc(s.blad) + '</span>' : '') + '</span>';
+  }
+  function wzDostawcy() {
+    var f = S.wzf || {}, l = (f.dostawcy || []).filter(function (s) { return !f.szukajD || R.pasuje([s.n, s.pelna, s.nip].join(' '), f.szukajD); });
+    if (!f.dostawcy) return '<p class="ladowanie" data-czesc="wz-dost">' + (f.blad ? esc(f.blad) : 'Wczytuję dostawców…') + '</p>';
+    return '<div class="wz-dost" data-czesc="wz-dost">' + (l.map(function (s) {
+      return '<button class="wz-d" data-a="wz-dostawca" data-id="' + s.id + '" data-test="wz-d-' + s.id + '"><b>' + esc(s.n) + '</b><span class="sz">' +
+        (s.zb ? 'dostawy na WZ · ' : '') + s.towarow + ' ' + odm(s.towarow, 'towar', 'towary', 'towarów') + (s.wz ? ' · WZ w 60 dni: ' + s.wz : '') + (s.nip ? ' · NIP ' + esc(s.nip) : '') + '</span></button>';
+    }).join('') || '<p class="pusto">Nic nie pasuje do „' + esc(f.szukajD) + '”.</p>') + '</div>';
+  }
+  function wzLista() {
+    var f = S.wzf || {};
+    if (!f.towary) return '<p class="ladowanie" data-czesc="wz-lista">' + (f.blad ? esc(f.blad) : 'Wczytuję towary dostawcy…') + '</p>';
+    var l = wzWiersze().filter(function (t) { return !f.szukaj || R.pasuje([t.n, t.tn, t.kod].join(' '), f.szukaj); });
+    return '<div class="wz-lista" data-czesc="wz-lista">' + (l.map(function (t) {
+      var k = wzKlucz(t), od = !!f.odrz[k], il = liczbaRw(f.il[k]), wzI = liczbaRw(f.ilwz[k]);
+      return '<div class="wz-w' + (il != null || od ? ' ma' : '') + '" data-test="wz-w-' + esc(t.kod) + '">' +
+        '<span class="n"><b>' + esc(t.n) + '</b><span class="sz"><span class="kod">' + esc(t.kod) + '</span>' + esc(t.tn || '') +
+          (Number(t.prz) !== 1 ? ' · 1 ' + esc(t.jm || '') + ' = ' + R.liczba(t.prz, 3) + ' ' + esc(R.jm(t.tjm)) : '') + (t.cena != null ? ' · ' + R.cena(t.cena) + '/' + esc(t.jm || '') : '') + '</span></span>' +
+        '<span class="wz-il"><input inputmode="decimal" autocomplete="off" data-f="wz-il" data-wk="' + esc(k) + '" data-test="wz-il-' + esc(t.kod) + '" placeholder="' + (t.zwykle ? esc(R.liczba(t.zwykle, 3)) : '0') + '" value="' + esc(f.il[k] || '') + '" aria-label="Ilość: ' + esc(t.n) + '"><span class="jm">' + esc(t.jm || '') + '</span></span>' +
+        '<button class="link" data-a="wz-odrz" data-wk="' + esc(k) + '" data-test="wz-odrz-' + esc(t.kod) + '">' + (od ? 'Bez różnicy' : 'Mniej niż na WZ?') + '</button>' +
+        (od ? '<div class="wz-odrz"><label class="pole"><span>Na WZ było</span><input inputmode="decimal" autocomplete="off" data-f="wz-ilwz" data-wk="' + esc(k) + '" data-test="wz-ilwz-' + esc(t.kod) + '" value="' + esc(f.ilwz[k] || '') + '"></label>' +
+          '<div class="pole"><span>Powód</span><div class="seg zawijany">' + POWODY.map(function (x) {
+            return '<button data-a="wz-powod" data-wk="' + esc(k) + '" data-v="' + x[0] + '" aria-pressed="' + (f.powod[k] === x[0]) + '" data-test="wz-powod-' + esc(t.kod) + '-' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+          '<label class="pole"><span>Opis</span><input data-f="wz-opis" data-wk="' + esc(k) + '" maxlength="200" autocomplete="off" placeholder="np. 1 opakowanie stłuczone" value="' + esc(f.opis[k] || '') + '"></label>' +
+          (wzI != null && il != null && wzI > il ? '<span class="drobne">Różnica: ' + ilJ(wzI - il, t.jm) + ' — trafi do „Do korekty”.</span>' : '') + '</div>' : '') +
+        '</div>';
+    }).join('') || '<p class="pusto">' + (f.szukaj ? 'Nic nie pasuje do „' + esc(f.szukaj) + '”.' : 'Ten dostawca nie ma jeszcze towarów w słowniku — dodaj towar niżej.') + '</p>') + '</div>';
+  }
+  function arkWZ() {
+    var f = S.wzf || {};
+    if (f.krok === 'dostawca') {
+      return arkNag('Dostawa z WZ', 'Krok 1 z 2 · od kogo jest towar?') +
+        '<div class="ark-tresc"><input class="szukaj szer" type="search" data-f="wz-szukajd" placeholder="Szukaj dostawcy" value="' + esc(f.szukajD) + '" aria-label="Szukaj dostawcy">' + wzDostawcy() +
+        '<p class="drobne">Na górze dostawcy, którzy przywożą towar na WZ (fakturę wystawiają później). Lista z towarami ze słownika.</p></div>' +
+        '<div class="ark-stopka"><button class="drugi" data-a="zamknij">Anuluj</button></div>';
+    }
+    var opcje = (S.towary || []).filter(function (t) { return !wzWiersze().some(function (x) { return x.kod === t.kod; }); })
+      .map(function (t) { return '<option value="' + esc(t.kod) + '">' + esc(t.kod + ' ' + t.n) + '</option>'; }).join('');
+    var s = wzSprawdz();
+    return arkNag('Dostawa z WZ · ' + esc(f.dostN), 'Krok 2 z 2 · wpisz, co przyszło (w jednostkach z WZ)') +
+      '<div class="ark-tresc">' +
+        '<div class="wz-gora"><label class="pole"><span>Dzień dostawy</span><input type="date" class="pole-d" data-f="wz-dzien" data-test="wz-dzien" max="' + R.dzisWarszawa() + '" value="' + esc(f.dzien) + '"></label>' +
+          '<label class="pole"><span>Numer WZ (z papieru)</span><input data-f="wz-numer" data-test="wz-numer" maxlength="60" autocomplete="off" placeholder="np. WZ 1234/12/26" value="' + esc(f.numer) + '"></label></div>' +
+        '<div class="pole"><span>Zdjęcie WZ</span>' + wZdjecia(f.zdjecia, 'wz-zdj') + '</div>' +
+        '<input class="szukaj szer" type="search" data-f="wz-szukaj" placeholder="Szukaj w towarach dostawcy" value="' + esc(f.szukaj) + '" aria-label="Szukaj towaru">' +
+        wzLista() +
+        '<label class="pole"><span>Inny towar (spoza listy dostawcy)</span><select data-f="wz-dodaj" data-test="wz-dodaj"><option value="">Wybierz towar…</option>' + opcje + '</select></label>' +
+      '</div>' +
+      '<div class="ark-stopka">' + wWzSuma() + '<button class="drugi" data-a="wz-wstecz">Wstecz</button>' +
+        '<button class="glowny" data-a="wz-przyjmij" data-test="wz-przyjmij"' + (s.blad || S.zajete ? ' disabled' : '') + '>Przyjmij na stan</button></div>';
+  }
+  function wzOdswiezStopke() {
+    var s = wzSprawdz(), b = $('[data-a="wz-przyjmij"]');
+    podmien('wz-suma', wWzSuma());
+    if (b) b.disabled = !!s.blad || S.zajete;
+  }
+
+  /* ── dokument WZ ── */
+  function wDokumentWZ(d0) {
+    var d = S.dok[d0.id] ? Object.assign({}, d0, S.dok[d0.id]) : d0, pelny = S.dok[d0.id], s = d.dostawca || dostawca(d.dost) || {};
+    var naglowek = '<div class="szczeg-nag"><button class="ikona wstecz" data-a="wybierz" data-id="" aria-label="Wróć do listy">' + IK.wstecz + '</button>' +
+      '<div><h2>' + esc(krotkoD(d.dost)) + '</h2><p class="drobne">Dostawa z WZ · wpisana w magazynie' + (s.nip ? ' · NIP ' + esc(s.nip) : '') + '</p></div></div>';
+    var fakty = '<div class="fakty">' +
+      '<div class="szer"><span class="etykieta">WZ</span><p class="w">' + esc(d.nr) + '</p></div>' +
+      '<div><span class="etykieta">Dostawa</span><p class="w">' + R.dataPl(d.dostawa) + '</p></div>' +
+      '<div><span class="etykieta">Na stanie jako</span><p class="w">' + esc(d.nr_mag || '—') + '</p></div>' +
+      '<div><span class="etykieta">Wartość</span><p class="w">' + R.zl(d.netto) + '</p></div>' +
+      '<div><span class="etykieta">Wpisał(a)</span><p class="w">' + esc(d.kto || '—') + '</p></div>' +
+      '<div class="szer"><span class="etykieta">Ceny</span><p class="w">z ostatniej faktury — poprawi je faktura zbiorcza</p></div></div>';
+    var st;
+    if (d.status === 'pominiety') st = '<span class="etykieta">Cofnięta</span><b>Ta WZ została cofnięta korektą</b><span class="drobne">Towar zszedł ze stanu, ślad zostaje w historii.</span>';
+    else if (pelny && pelny.zbiorcza) st = '<span class="etykieta">Zamknięta fakturą</span><b>' + esc(pelny.zbiorcza.nr) + '</b><span class="drobne">Faktura zbiorcza z KSeF rozliczyła tę dostawę.</span>';
+    else st = '<span class="etykieta">Czeka na fakturę</span><b>Na stanie od ' + R.dataPl(d.dostawa) + '</b><span class="drobne">Gdy faktura od ' + esc(krotkoD(d.dost)) + ' przyjdzie z KSeF, w skrzynce pokaże się „Połącz z WZ”.</span>';
+    var srodek = '<div class="decyzja" data-test="wz-status"><div class="prop">' + st + '</div>' +
+      (pelny && pelny.zbiorcza ? '<button class="drugi maly" data-a="wybierz" data-id="' + pelny.zbiorcza.id + '">Otwórz fakturę</button>' : '') + '</div>';
+    if (!pelny) srodek += '<p class="ladowanie">Wczytuję pozycje…</p>';
+    else {
+      srodek += wPlikiDok(pelny.pliki);
+      srodek += '<div class="sekcja-t"><h3>Pozycje z WZ</h3><span class="drobne">' + pelny.pozycje.length + '</span></div><div class="pozycje">' + pelny.pozycje.map(function (p) {
+        var t = towar(p.kod), il = Number(p.il) * Number(p.prz), roz = Number(p.wz_r || 0);
+        return '<div class="pz"><span class="dost"><b>' + esc(p.n) + '</b></span><span class="ilosc">' + R.liczba(p.il, 3) + ' ' + esc(p.jm || '') + ' × ' + R.cena(p.cena) + '</span>' +
+          '<span class="nasz"><span class="towar"><span class="kod">' + esc(p.kod) + '</span>' + esc(t ? t.n : '') + '</span><span class="przel">' + R.liczba(il, 3) + ' ' + esc(t ? R.jm(t.jm) : '') + '</span></span>' +
+          '<span class="akcje">' + wChipRoznicy(p) + (p.wz_f ? '<span class="chip ok">' + IK.ok + 'rozliczona</span>' : roz > 0 ? '<span class="chip moc">rozliczone ' + R.liczba(roz, 3) + ' z ' + R.liczba(il, 3) + '</span>' : '') + '</span></div>';
+      }).join('') + '</div>';
+      srodek += wRozniceDok(d, pelny);
+    }
+    var stopka = '';
+    if (d.status === 'przyjety' && !(pelny && pelny.zbiorcza) && mozeSlownik()) {
+      var dzis = d.kiedy && R.dzisWarszawa(Date.parse(d.kiedy)) === R.dzisWarszawa(Date.now());
+      var rozl = pelny && pelny.pozycje.some(function (p) { return Number(p.wz_r || 0) > 0; });
+      stopka = '<div class="stopka"><span class="info">Pomyłka w ilościach? Cofnij WZ i wpisz ją jeszcze raz' + (rozl ? ' — ta WZ jest już częściowo rozliczona fakturą, więc cofa ją tylko Sławek po cofnięciu faktury.' : '.') + '</span>' +
+        (((S.ja && S.ja.architekt) || dzis) && !rozl ? '<button class="drugi" data-a="cofnij" data-id="' + d0.id + '" data-test="cofnij">Cofnij WZ</button>' : '') + '</div>';
+    }
+    return '<article class="szczeg">' + naglowek + fakty + srodek + '</article>' + stopka;
+  }
+
+  /* ── połączenie faktury z WZ ── */
+  var DEC = {
+    wiecej: [['korekta', 'Do korekty'], ['na_stan', 'Przyszło więcej — na stan']],
+    mniej: [['zostaje', 'Reszta czeka na kolejną fakturę'], ['popraw', 'Popraw stan do faktury'], ['bez_faktury', 'Zamknij bez faktury']],
+    brak_wz: [['przyjmij', 'Przyjmij z faktury'], ['korekta', 'Nie przyszło — do korekty']],
+    brak_faktury: [['zostaje', 'Czeka na kolejną fakturę'], ['bez_faktury', 'Zamknij bez faktury'], ['popraw', 'Zdejmij ze stanu']]
+  };
+  var TYP_WZ = { zgodne: 'zgodne', wiecej: 'na fakturze więcej', mniej: 'na fakturze mniej', brak_wz: 'nie ma na WZ', brak_faktury: 'nie ma na fakturze' };
+  function decWZ(id, x) { var m = S.wzDec[id] || {}; return m[x.kod] || x.dom; }
+  function wPolaczenieWZ(id, pelny) {
+    var wz = pelny.wz || {}, wiersze = wz.wiersze || [], inne = wiersze.filter(function (x) { return x.typ !== 'zgodne'; }), zg = wiersze.filter(function (x) { return x.typ === 'zgodne'; });
+    var dzw = (wz.wz || []).map(function (z) { return R.dzienKr(z.dzien); });
+    var dWart = zg.reduce(function (a, x) { return a + (Number(x.f_w) - Number(x.p_w)); }, 0);
+    var h = '<div class="sekcja-t"><h3>Dostawy z WZ do połączenia</h3><span class="drobne" data-test="wz-pol-dni">' + (wz.wz || []).length + ' WZ: ' + esc(dzw.join(', ')) + '</span></div>' +
+      '<div class="alarm-k" data-test="wz-pol-info"><div><b>Ten towar jest już na stanie z WZ</b><p>Połączenie nie doda go drugi raz: ceny z faktury poprawią wartość stanu, a różnice ilości rozstrzygasz niżej. Faktura zamknie dostawy z WZ.</p></div><div class="akcje"></div></div>';
+    if (inne.length) h += '<div class="wz-pol">' + inne.map(function (x) {
+      var d = decWZ(id, x), op = DEC[x.typ] || [], jm = R.jm(x.jm);
+      return '<div class="wz-p" data-test="wz-p-' + esc(x.kod) + '"><div class="wz-p-g"><span class="n"><b>' + esc(x.n) + '</b><span class="sz"><span class="kod">' + esc(x.kod) + '</span>' + esc(TYP_WZ[x.typ] || x.typ) + '</span></span>' +
+        '<span class="wz-p-l"><span><span class="etykieta">WZ</span>' + (Number(x.p_il) ? R.liczba(x.p_il, 3) + ' ' + esc(jm) + '<span class="sz"> ' + esc((x.p_dni || []).map(R.dzienKr).join(', ')) + '</span>' : '—') + '</span>' +
+          '<span><span class="etykieta">Faktura</span>' + (Number(x.f_il) ? R.liczba(x.f_il, 3) + ' ' + esc(jm) + '<span class="sz"> ' + esc((x.f_dni || []).map(R.dzienKr).join(', ')) + '</span>' : '—') + '</span></span></div>' +
+        (x.roz && x.roz.length ? '<p class="drobne">Przy WZ zapisano: ' + x.roz.map(function (r) { return 'przyjęte ' + R.liczba(r.il_przyj, 3) + ' z ' + R.liczba(r.il_dok, 3) + ' ' + esc(r.jm) + ' (' + esc(powodTxt(r.powod)) + (r.opis ? ': ' + esc(r.opis) : '') + ')'; }).join('; ') + '.</p>' : '') +
+        '<div class="seg zawijany" role="group">' + op.map(function (o) {
+          return '<button data-a="wz-dec" data-id="' + id + '" data-wk="' + esc(x.kod) + '" data-v="' + o[0] + '" aria-pressed="' + (d === o[0]) + '" data-test="wz-dec-' + esc(x.kod) + '-' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
+    }).join('') + '</div>';
+    h += '<div class="kontrola" data-test="wz-zgodne"><span>Zgodne z WZ: ' + zg.length + ' ' + odm(zg.length, 'towar', 'towary', 'towarów') +
+      (dWart ? ' · ceny z faktury zmienią wartość o ' + (dWart > 0 ? '+' : '−') + R.zl(Math.abs(dWart)) : '') + '</span><span class="kontrola-w">' + IK.ok + '</span></div>';
+    return h;
+  }
+  function podsumujWZ(id) {
+    var p = S.dok[id], w = (p && p.wz && p.wz.wiersze) || [], o = { zgodne: 0, korekta: [], na_stan: [], zostaje: [], popraw: [], bez_faktury: [], przyjmij: [] };
+    w.forEach(function (x) { if (x.typ === 'zgodne') { o.zgodne++; return; } var d = decWZ(id, x); (o[d] = o[d] || []).push(x.n); });
+    return o;
+  }
+  function arkPolaczWZ() {
+    var id = S.potw && S.potw.id, d0 = znajdz(id) || {}, o = podsumujWZ(id);
+    var wiersz = function (et, l) { return l && l.length ? '<div class="cw"><span class="etykieta">' + et + '</span><span class="w">' + l.length + ': ' + esc(l.join(', ')) + '</span><span></span></div>' : ''; };
+    return arkNag('Połączyć fakturę z WZ?', esc(krotkoD(d0.dost)) + ' · ' + esc(d0.nr || '')) +
+      '<div class="ark-tresc"><div class="cert-wiersze">' +
+        '<div class="cw"><span class="etykieta">Zgodne</span><span class="w">' + o.zgodne + ' — bez zmiany ilości, wartość po cenach z faktury</span><span></span></div>' +
+        wiersz('Do korekty', o.korekta) + wiersz('Dopisane na stan', o.na_stan) + wiersz('Przyjęte z faktury', o.przyjmij) +
+        wiersz('Czeka na kolejną fakturę', o.zostaje) + wiersz('Stan poprawiony', o.popraw) + wiersz('Zamknięte bez faktury', o.bez_faktury) +
+      '</div><p class="drobne">Pomyłkę cofnie Sławek albo Ty tego samego dnia — WZ znowu będą czekać na fakturę.</p></div>' +
+      '<div class="ark-stopka"><button class="drugi" data-a="zamknij">Anuluj</button><button class="glowny" data-a="wz-polacz-tak" data-test="wz-polacz-tak"' + (S.zajete ? ' disabled' : '') + '>Połącz i przyjmij</button></div>';
+  }
+
+  /* ── dodatki w dokumencie: korekta, faktura zbiorcza za WZ, różnice, zdjęcia ── */
+  function wDodatkiDok(d, pelny) {
+    if (!pelny) return '';
+    var h = '';
+    if (d.typ === 'KOR' && pelny.korygowany) {
+      var zam = pelny.zamyka || [];
+      h += '<div class="decyzja" data-test="kor-info"><div class="prop"><span class="etykieta">Korekta faktury</span><b>' + esc(pelny.korygowany.nr) + '</b><span class="drobne">' +
+        (pelny.korygowany.status === 'nowy' ? 'Faktura czeka jeszcze w skrzynce — najpierw przyjmij ją, potem tę korektę.'
+          : zam.length ? 'Zamknie różnice: ' + zam.map(function (r) { var t = towar(r.kod); return esc(t ? t.n : r.kod) + ' ' + ilJ(r.otw, r.jm) + ' (' + esc(powodTxt(r.powod)) + ')'; }).join(', ') + ' — bez zmiany stanu, bo tego towaru nie przyjęliśmy.'
+          : 'Zmiany z korekty wejdą na stan przy przyjęciu.') + '</span></div>' +
+        '<button class="drugi maly" data-a="wybierz" data-id="' + pelny.korygowany.id + '">Otwórz fakturę</button></div>';
+    }
+    if (pelny.wz_polaczone && pelny.wz_polaczone.length) {
+      h += '<div class="sekcja-t"><h3>Faktura zbiorcza za WZ</h3><span class="drobne">' + pelny.wz_polaczone.length + ' ' + odm(pelny.wz_polaczone.length, 'dostawa', 'dostawy', 'dostaw') + '</span></div>' +
+        '<div class="wz-zb">' + pelny.wz_polaczone.map(function (z) { return '<button class="chip moc" data-a="wybierz" data-id="' + z.id + '">' + R.dzienKr(z.dzien) + ' · ' + esc(z.numer) + '</button>'; }).join('') + '</div>';
+    }
+    h += wRozniceDok(d, pelny);
+    if (!jestWZ(d)) h += wPlikiDok(pelny.pliki);
+    return h;
+  }
+
+  /* ── „Do korekty”: lista różnic w skrzynce ── */
+  async function wczytajKorekty() {
+    try { S.kor = await baza.rpc('magazyn_roznice_lista', { p_wszystkie: false }); }
+    catch (e) { if (!koniecSesji(e)) S.blad = R.tekstBledu(e); }
+  }
+  function wListaKorekt() {
+    if (!S.kor) return '<p class="ladowanie">Wczytuję różnice…</p>';
+    var l = S.kor.filter(function (r) { return !S.szukaj || R.pasuje([r.dost_n, r.n, r.pn, r.dok.nr, r.faktura && r.faktura.nr].join(' '), S.szukaj); });
+    if (!l.length) return '<p class="pusto" data-test="korekty-pusto">' + (S.szukaj ? 'Nic nie pasuje do „' + esc(S.szukaj) + '”.' : 'Nie ma różnic czekających na korektę. Zapisujesz je przy przyjęciu: „Przyjmuję mniej” przy pozycji faktury albo „Mniej niż na WZ?” przy dostawie z WZ.') + '</p>';
+    return l.map(function (r) {
+      var id = r.faktura ? r.faktura.id : r.dok.id, stary = Number(r.wiek) > 14;
+      return '<button class="dok" style="--kol:var(--uwTekst)" data-a="wybierz" data-id="' + id + '" aria-current="' + (S.wybrany === id) + '" data-test="kor-' + esc(r.kod) + '">' +
+        '<span class="pas"></span><span class="kto">' + esc(r.dost_n) + '</span><span class="kw">' + R.zl(r.w) + '</span>' +
+        '<span class="opis">' + esc(r.n) + ' · ' + R.liczba(r.otw, 3) + ' ' + esc(r.jm) + ' · ' + esc(r.faktura ? r.faktura.nr : r.dok.nr) + '</span>' +
+        '<span class="chip ' + (stary ? 'bl' : 'uw') + '">' + (r.faktura ? '' : 'WZ · ') + 'czeka ' + r.wiek + ' ' + odm(Number(r.wiek), 'dzień', 'dni', 'dni') + '</span></button>';
+    }).join('');
+  }
+
+  /* ── 3. zużycie: dzień / tydzień / miesiąc ── */
+  function zuOkres() {
+    var w = S.zuWidok || 'dzien', a = S.zuDzien || dzienPrzed(R.dzisWarszawa());
+    if (w === 'dzien') { var p = dodajDni(a, -7); return { od: a, do: a, por_od: p, por_do: p, tyt: R.dzienTyg(a) + ' ' + R.dataPl(a), por: 'tydzień wcześniej (' + R.dzienTyg(p) + ' ' + R.dzienKr(p) + ')', dni: 1 }; }
+    if (w === 'tydzien') {
+      var dz = new Date(a + 'T12:00:00Z').getUTCDay(), pn = dodajDni(a, -((dz + 6) % 7));
+      return { od: pn, do: dodajDni(pn, 6), por_od: dodajDni(pn, -7), por_do: dodajDni(pn, -1), tyt: R.dzienKr(pn) + '–' + R.dataPl(dodajDni(pn, 6)), por: 'poprzedni tydzień', dni: 7 };
+    }
+    var m1 = a.slice(0, 8) + '01', m2 = dodajDni(dodajDni(m1, 32).slice(0, 8) + '01', -1), p2 = dodajDni(m1, -1), p1 = p2.slice(0, 8) + '01';
+    return { od: m1, do: m2, por_od: p1, por_do: p2, tyt: nazwaMies(m1), por: 'poprzedni miesiąc', dni: Number(m2.slice(8, 10)) };
+  }
+  async function wczytajZuzycie() {
+    var o = zuOkres();
+    try { S.zu = await baza.rpc('magazyn_zuzycie', { p_od: o.od, p_do: o.do, p_por_od: o.por_od, p_por_do: o.por_do }); S.zuBrak = ''; S.zuKlucz = o.od + o.do; }
+    catch (e) { if (koniecSesji(e)) return; S.zu = null; S.zuBrak = brakFunkcji(e) ? 'Zużycie będzie po wgraniu migracji 020.' : R.tekstBledu(e); }
+  }
+  function zuPrzesun(kier) {
+    var w = S.zuWidok || 'dzien', a = S.zuDzien || dzienPrzed(R.dzisWarszawa()), n;
+    if (w === 'dzien') n = dodajDni(a, kier);
+    else if (w === 'tydzien') n = dodajDni(a, 7 * kier);
+    else { var m = dodajDni(a.slice(0, 8) + '15', 30 * kier); n = m.slice(0, 8) + (kier > 0 ? '01' : '15'); }
+    var dzis = R.dzisWarszawa();
+    if (n > dzis) n = dzis;
+    S.zuDzien = n;
+  }
+  function wZuzycie() {
+    var o = zuOkres(), z = S.zu, dzis = R.dzisWarszawa();
+    var dalej = o.do < dzis;
+    var pasek = '<div class="pasek pasek-zu"><h1>Zużycie</h1>' +
+      '<div class="seg" role="tablist">' + [['dzien', 'Dzień'], ['tydzien', 'Tydzień'], ['miesiac', 'Miesiąc']].map(function (x) {
+        return '<button data-a="zu-widok" data-v="' + x[0] + '" aria-pressed="' + ((S.zuWidok || 'dzien') === x[0]) + '" data-test="zu-' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="zu-nav"><button class="ikona mala" data-a="zu-przesun" data-v="-1" aria-label="Wcześniej">' + IK.wstecz + '</button><span class="zu-tyt" data-test="zu-okres">' + esc(o.tyt) + '</span>' +
+        '<button class="ikona mala" data-a="zu-przesun" data-v="1" aria-label="Później"' + (dalej ? '' : ' disabled') + '>' + IK.dalej + '</button></div>' +
+      '<input class="szukaj" type="search" data-f="zu-szukaj" placeholder="Szukaj towaru" value="' + esc(S.zuSzukaj || '') + '" aria-label="Szukaj towaru">' +
+      '<span class="odstep"></span><button class="drugi maly" data-a="zu-csv" data-test="zu-csv"' + (z ? '' : ' disabled') + '>CSV</button>' +
+      '<button class="ikona mala" data-a="pomoc" data-e="zuzycie" aria-label="Instrukcja">' + IK.info + '</button></div>';
+    var tresc;
+    if (S.zuBrak) tresc = '<p class="komunikat" role="alert">' + esc(S.zuBrak) + '</p>';
+    else if (!z || S.zuKlucz !== o.od + o.do) tresc = '<p class="ladowanie">Liczę zużycie…</p>';
+    else {
+      var dni = z.dni || [], zDanymi = dni.filter(function (d) { return d.stan === 'zatwierdzone' || d.stan === 'wstepne'; });
+      var wst = dni.filter(function (d) { return d.stan === 'wstepne'; }), brak = dni.filter(function (d) { return d.stan === 'brak'; });
+      var suma = Number(z.suma_gr), por = Number(z.suma_p_gr), delta = por > 0 ? Math.round((suma / por - 1) * 1000) / 10 : null;
+      tresc = '<div class="kafle">' +
+        kafel('Zużycie', R.zl(suma), wst.length ? 'w tym wstępne ' + R.zl(z.wstepne_gr) : 'netto, z RW zatwierdzonych', 'zu-suma') +
+        kafel('Średnio na dzień', zDanymi.length ? R.zl(Math.round(suma / zDanymi.length)) : '—', zDanymi.length + ' ' + odm(zDanymi.length, 'dzień', 'dni', 'dni') + ' z RW', 'zu-srednio') +
+        kafel('Wobec: ' + esc(o.por), delta == null ? '—' : (delta > 0 ? '+' : delta < 0 ? '−' : '') + R.liczba(Math.abs(delta), 1) + '%', por > 0 ? R.zl(por) : 'brak danych', 'zu-delta') +
+        kafel('Nadwyżki PW', R.zl(z.pw_gr), 'poza zużyciem', 'zu-pw') + '</div>';
+      if (wst.length) tresc += '<div class="alarm-k" data-test="zu-wstepne"><div><b>Wstępne: ' + wst.map(function (d) { return R.dzienKr(d.dzien); }).join(', ') + '</b><p>RW z tych dni czeka na zatwierdzenie — liczby mogą się jeszcze zmienić.</p></div><div class="akcje"><button class="drugi maly" data-a="ekran" data-e="rw">RW dnia</button></div></div>';
+      if (brak.length && (S.zuWidok || 'dzien') === 'dzien') tresc += '<p class="pusto">Nie ma Spisu z tego dnia, więc nie ma RW.</p>';
+      if ((S.zuWidok || 'dzien') !== 'dzien') tresc += wZuWykres(dni);
+      tresc += wZuGrupy(z, suma) + '<p class="drobne">Zużycie = RW dnia (stan przed + przyjęte − policzone w wieczornym Spisie), wycenione po cenie średniej. Dni zatwierdzone są z księgi, niezatwierdzone liczę na bieżąco ze Spisu. Nadwyżki (PW) nie są zużyciem.</p>';
+    }
+    return pasek + '<main class="tresc" data-przewin="zuzycie"><div class="wnetrze">' + tresc + '</div></main>';
+  }
+  function wZuWykres(dni) {
+    var max = dni.reduce(function (a, d) { return Math.max(a, Number(d.w) || 0); }, 0) || 1;
+    return '<div class="zu-wykres" data-test="zu-wykres" role="img" aria-label="Zużycie po dniach">' + dni.map(function (d) {
+      var h = Math.round((Number(d.w) || 0) / max * 100);
+      return '<div class="zu-s ' + esc(d.stan) + '" title="' + esc(R.dataPl(d.dzien) + ': ' + R.zl(d.w)) + '"><span class="zu-k" style="height:' + h + '%"></span><span class="zu-d">' + Number(String(d.dzien).slice(8, 10)) + '</span></div>';
+    }).join('') + '</div><p class="drobne zu-leg"><span class="zu-kw zatwierdzone"></span>zatwierdzone <span class="zu-kw wstepne"></span>wstępne <span class="zu-kw brak"></span>bez Spisu</p>';
+  }
+  function wZuGrupy(z, suma) {
+    var tw = (z.towary || []).filter(function (t) { return Number(t.w) > 0 || Number(t.il) > 0; });
+    if (S.zuSzukaj) tw = tw.filter(function (t) { return R.pasuje([t.kod, t.n].join(' '), S.zuSzukaj); });
+    var nag = '<div class="tw nag-t zu-tw"><span>Towar</span><span class="r">Ilość</span><span class="r">Wartość</span><span class="r c">Udział</span><span class="r c">Wobec poprz.</span></div>';
+    if (!tw.length) return '<div class="tab">' + nag + '<p class="pusto">' + (S.zuSzukaj ? 'Nic nie pasuje do „' + esc(S.zuSzukaj) + '”.' : 'Brak zużycia w tym okresie.') + '</p></div>';
+    var del = function (w, wp) { if (wp == null || !(Number(wp) > 0)) return '—'; var x = Math.round((Number(w) / Number(wp) - 1) * 1000) / 10; return '<span class="' + (x > 25 ? 'roznica-uw' : x < -25 ? 'roznica-ok' : '') + '">' + (x > 0 ? '+' : x < 0 ? '−' : '') + R.liczba(Math.abs(x), 1) + '%</span>'; };
+    var html = '';
+    (z.grupy || []).forEach(function (g) {
+      var l = tw.filter(function (t) { return t.gr === g.gr; }); if (!l.length) return;
+      var otw = S.zuGrupa === g.gr || !!S.zuSzukaj, w = l.reduce(function (a, t) { return a + Number(t.w || 0); }, 0);
+      html += '<button class="tw grupa-t zu-tw" data-a="zu-grupa" data-v="' + esc(g.gr) + '" aria-expanded="' + otw + '" data-test="zu-grupa-' + esc(g.gr) + '"><span class="n">' + (otw ? '▾ ' : '▸ ') + esc(g.nazwa) + ' <span class="sz">' + l.length + '</span></span><span></span>' +
+        '<span class="r">' + R.zl(w) + '</span><span class="r c sz">' + (suma ? R.liczba(w / suma * 100, 1) + '%' : '—') + '</span><span class="r c">' + del(w, g.w_p) + '</span></button>';
+      if (otw) html += l.map(function (t) {
+        return '<button class="tw zu-tw" data-a="karta" data-wk="' + esc(t.kod) + '"><span class="n"><span class="kod">' + esc(t.kod) + '</span>' + esc(t.n) + '</span><span class="r">' + rwIl(t.il, t.jm) + '</span>' +
+          '<span class="r">' + R.zl(t.w) + '</span><span class="r c sz">' + (suma ? R.liczba(Number(t.w) / suma * 100, 1) + '%' : '—') + '</span><span class="r c">' + del(t.w, t.w_p) + '</span></button>';
+      }).join('');
+    });
+    return '<div class="tab zu-tab" data-czesc="zu-lista">' + nag + html + '</div>';
+  }
+  function zuCsv() {
+    var z = S.zu, o = zuOkres(); if (!z) return;
+    var n = function (x) { return x == null ? '' : String(x).replace('.', ','); };
+    var L = ['Kod;Towar;Jednostka;Grupa;Ilość;Wartość netto zł;Poprzedni okres zł'];
+    (z.towary || []).forEach(function (t) { if (!(Number(t.w) > 0 || Number(t.il) > 0)) return; L.push([t.kod, '"' + String(t.n).replace(/"/g, '""') + '"', R.jm(t.jm), t.gr, n(t.il), n((Number(t.w) / 100).toFixed(2)), t.w_p == null ? '' : n((Number(t.w_p) / 100).toFixed(2))].join(';')); });
+    var blob = new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'zuzycie-' + o.od + (o.do !== o.od ? '-' + o.do : '') + '.csv';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  /* ── akcje 020 (wołane na początku obsługi kliknięć) ── */
+  function klik020(a, el) {
+    if (a === 'przyjmuje') { otworzRoznice(Number(el.getAttribute('data-i'))); return true; }
+    if (a === 'roz-powod') { S.roz.powod = el.getAttribute('data-v'); rysujArkusz(); return true; }
+    if (a === 'roz-zapisz' || a === 'roz-calosc') {
+      var z = S.roz; if (!z) return true;
+      wykonaj(async function () {
+        var cal = a === 'roz-calosc', il = cal ? z.il : rozIlosc();
+        await baza.rpc('magazyn_roznica_zapisz', { p_pozycja: z.poz, p_ilosc: il, p_powod: cal ? null : z.powod, p_opis: cal ? '' : z.opis, p_pliki: cal ? [] : zdjeciaGotowe(z.zdjecia) });
+        zamknijArkusz(); S.roz = null;
+        toast(cal ? 'Przyjmujesz całość: ' + z.n : 'Zapisane: przyjmujesz ' + R.liczba(il, 3) + ' ' + z.jm + ' z ' + R.liczba(z.il, 3) + '. Różnica wejdzie do „Do korekty” przy przyjęciu.');
+        await poZmianie();
+      });
+      return true;
+    }
+    if (a === 'zdj-x') {
+      var f = el.getAttribute('data-f'), i = Number(el.getAttribute('data-i')), l = f === 'roz-zdj' ? S.roz && S.roz.zdjecia : S.wzf && S.wzf.zdjecia;
+      if (l) { l.splice(i, 1); rysujArkusz(); if (f === 'wz-zdj') wzOdswiezStopke(); }
+      return true;
+    }
+    if (a === 'zdj-pokaz') { S.zdjecie = el.getAttribute('data-s'); otworzArkusz('zdjecie'); return true; }
+    if (a === 'protokol') { otworzProtokol(Number(el.getAttribute('data-id'))); return true; }
+    if (a === 'prot-drukuj') { document.documentElement.classList.add('druk-prot'); setTimeout(function () { window.print(); }, 50); return true; }
+    if (a === 'prot-kopiuj') {
+      var tx = S.prot && S.prot.dane ? protokolTekst(S.prot.dane) : '';
+      try { navigator.clipboard.writeText(tx).then(function () { toast('Skopiowano protokół — wklej go w mailu do dostawcy.'); }, function () { toast('Nie udało się skopiować — zaznacz tekst ręcznie.'); }); }
+      catch (e) { toast('Nie udało się skopiować — zaznacz tekst ręcznie.'); }
+      return true;
+    }
+    if (a === 'rz-dowiezione' || a === 'rz-strata') {
+      var rid = Number(el.getAttribute('data-id')), d = S.dok[S.wybrany], r = d && (d.roznice || []).filter(function (x) { return x.id === rid; })[0];
+      if (!r) return true;
+      var t = towar(r.kod);
+      S.rzArk = { id: rid, n: t ? t.n : r.kod, jm: r.jm, otw: Number(r.otw), il: String(r.otw).replace('.', ','), dzien: R.dzisWarszawa(), uwagi: '' };
+      otworzArkusz(a === 'rz-dowiezione' ? 'dowiezione' : 'strata');
+      return true;
+    }
+    if (a === 'rz-dowiezione-tak') {
+      var zd = S.rzArk; if (!zd) return true;
+      wykonaj(async function () {
+        var w = await baza.rpc('magazyn_roznica_dowiezione', { p_roznica: zd.id, p_ilosc: liczbaRw(zd.il), p_dzien: zd.dzien });
+        zamknijArkusz(); S.rzArk = null;
+        toast('Na stan: ' + R.liczba(liczbaRw(zd.il), 3) + ' ' + zd.jm + ' (' + w.nr + ')' + (Number(w.zostalo) > 0 ? ' · zostało ' + R.liczba(w.zostalo, 3) + ' ' + zd.jm : ' · różnica zamknięta'));
+        await poZmianie();
+      });
+      return true;
+    }
+    if (a === 'rz-strata-tak') {
+      var zs = S.rzArk; if (!zs) return true;
+      wykonaj(async function () {
+        await baza.rpc('magazyn_roznica_zamknij', { p_roznica: zs.id, p_uwagi: zs.uwagi || '' });
+        zamknijArkusz(); S.rzArk = null; toast('Różnica zamknięta jako strata.'); await poZmianie();
+      });
+      return true;
+    }
+    if (a === 'wz-nowa') { otworzWZ(el.getAttribute('data-v') || ''); return true; }
+    if (a === 'wz-dostawca') { wybierzDostawceWZ(Number(el.getAttribute('data-id'))); return true; }
+    if (a === 'wz-wstecz') { S.wzf.krok = 'dostawca'; rysujArkusz(); return true; }
+    if (a === 'wz-odrz') {
+      var k = el.getAttribute('data-wk'), wf = S.wzf; wf.odrz[k] = !wf.odrz[k];
+      if (wf.odrz[k] && !wf.ilwz[k]) wf.ilwz[k] = wf.il[k] || '';
+      if (!wf.odrz[k]) { delete wf.powod[k]; delete wf.opis[k]; delete wf.ilwz[k]; }
+      rysujArkusz(); return true;
+    }
+    if (a === 'wz-powod') { S.wzf.powod[el.getAttribute('data-wk')] = el.getAttribute('data-v'); rysujArkusz(); return true; }
+    if (a === 'wz-przyjmij') {
+      var s = wzSprawdz(), wz = S.wzf; if (s.blad || !wz) return true;
+      wykonaj(async function () {
+        var w = await baza.rpc('magazyn_wz_przyjmij', { p_dane: { dostawca: wz.dost, dzien: wz.dzien, numer: wz.numer, uwagi: wz.uwagi, pliki: zdjeciaGotowe(wz.zdjecia),
+          pozycje: s.pozycje.map(function (x) { return { kod: x.t.kod, n: x.t.n, jm: x.t.jm, prz: x.t.prz, cena: x.t.cena == null ? 0 : x.t.cena, vat: x.t.vat || '', il: x.il, il_wz: x.il_wz, powod: x.powod, opis: x.opis }; }) } });
+        zamknijArkusz(); S.wzf = null;
+        toast('Na stan: ' + w.nr + ' · ' + w.pozycje + ' ' + odm(w.pozycje, 'pozycja', 'pozycje', 'pozycji') + ', ' + R.zl(w.wartosc_gr) + (w.roznice ? ' · do korekty: ' + w.roznice : '') + '.');
+        S.ekran = 'skrzynka'; S.wybrany = w.id;
+        await poZmianie();
+      });
+      return true;
+    }
+    if (a === 'wz-dec') {
+      var did = Number(el.getAttribute('data-id'));
+      (S.wzDec[did] = S.wzDec[did] || {})[el.getAttribute('data-wk')] = el.getAttribute('data-v'); render(); return true;
+    }
+    if (a === 'wz-polacz') { S.potw = { co: 'polacz', id: Number(el.getAttribute('data-id')) }; otworzArkusz('wz-polacz'); return true; }
+    if (a === 'wz-polacz-tak') {
+      var pid = S.potw && S.potw.id; if (!pid) return true;
+      wykonaj(async function () {
+        var w = await baza.rpc('magazyn_wz_polacz', { p_faktura: pid, p_decyzje: S.wzDec[pid] || {} });
+        zamknijArkusz(); S.potw = null; delete S.wzDec[pid];
+        toast('Połączone z WZ' + (w.nr ? ': ' + w.nr : '') + ' · zgodne ' + w.zgodne + (w.korekty ? ' · korekty wartości ' + w.korekty : '') + (w.roznice ? ' · do korekty ' + w.roznice : '') + '.');
+        await poZmianie();
+      });
+      return true;
+    }
+    if (a === 'zu-widok') { S.zuWidok = el.getAttribute('data-v'); render(); wczytajZuzycie().then(render); return true; }
+    if (a === 'zu-przesun') { zuPrzesun(Number(el.getAttribute('data-v'))); render(); wczytajZuzycie().then(render); return true; }
+    if (a === 'zu-grupa') { var g = el.getAttribute('data-v'); S.zuGrupa = S.zuGrupa === g ? null : g; render(); return true; }
+    if (a === 'zu-csv') { zuCsv(); return true; }
+    return false;
+  }
+  function wpis020(f, el) {
+    if (f === 'roz-il' && S.roz) { S.roz.przyj = el.value; podmien('roz-roznica', wRozRoznica()); var b = $('[data-a="roz-zapisz"]'); if (b) b.disabled = !rozGotowa(); return true; }
+    if (f === 'roz-opis' && S.roz) { S.roz.opis = el.value; var b2 = $('[data-a="roz-zapisz"]'); if (b2) b2.disabled = !rozGotowa(); return true; }
+    if (f === 'rz-il' && S.rzArk) { S.rzArk.il = el.value; var l = liczbaRw(el.value), b3 = $('[data-a="rz-dowiezione-tak"]'); if (b3) b3.disabled = !(l != null && l > 0 && l <= S.rzArk.otw + 0.0005 && S.rzArk.dzien); return true; }
+    if (f === 'rz-uwagi' && S.rzArk) { S.rzArk.uwagi = el.value; return true; }
+    if (f === 'wz-szukajd' && S.wzf) { S.wzf.szukajD = el.value; podmien('wz-dost', wzDostawcy()); return true; }
+    if (f === 'wz-szukaj' && S.wzf) { S.wzf.szukaj = el.value; podmien('wz-lista', wzLista()); return true; }
+    if (f === 'wz-numer' && S.wzf) { S.wzf.numer = el.value; return true; }
+    if ((f === 'wz-il' || f === 'wz-ilwz' || f === 'wz-opis') && S.wzf) {
+      var k = el.getAttribute('data-wk'); S.wzf[f === 'wz-il' ? 'il' : f === 'wz-ilwz' ? 'ilwz' : 'opis'][k] = el.value;
+      var w = el.closest('.wz-w'); if (w) w.classList.toggle('ma', !!(S.wzf.il[k] || S.wzf.odrz[k]));
+      wzOdswiezStopke(); return true;
+    }
+    if (f === 'zu-szukaj') { S.zuSzukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(function () { if (S.zu) podmien('zu-lista', wZuGrupy(S.zu, Number(S.zu.suma_gr))); }, 150); return true; }
+    return false;
+  }
+  function zmiana020(f, el) {
+    if (f === 'roz-zdj' && S.roz) { wgrajZdjecia(S.roz.zdjecia, 'roznice', el, function () { if (S.arkusz === 'roznica') rysujArkusz(); }); return true; }
+    if (f === 'wz-zdj' && S.wzf) { wgrajZdjecia(S.wzf.zdjecia, 'wz', el, function () { if (S.arkusz === 'wz') { podmien('wz-zdj-pas', wZdjecia(S.wzf.zdjecia, 'wz-zdj')); wzOdswiezStopke(); } }); return true; }
+    if (f === 'wz-dzien' && S.wzf) { S.wzf.dzien = el.value; wzOdswiezStopke(); return true; }
+    if (f === 'rz-dzien' && S.rzArk) { S.rzArk.dzien = el.value; rysujArkusz(); return true; }
+    if (f === 'wz-dodaj' && S.wzf && el.value) {
+      var t = towar(el.value);
+      if (t) S.wzf.dodane.push({ kod: t.kod, n: t.n, jm: R.jm(t.jm), prz: 1, cena: t.cena == null ? null : Number(t.cena), vat: '', tn: t.n, tjm: t.jm, ile: 0 });
+      rysujArkusz(); return true;
+    }
+    return false;
+  }
+  window.addEventListener('afterprint', function () { document.documentElement.classList.remove('druk-prot'); });
+
   /* ── przyjęcie na stan i cofnięcie: potwierdzenie w arkuszu ── */
   function podsumujPrzyjecie(id) {
     var d = S.dok[id], na = 0, poza = 0, w = 0;
-    ((d && d.pozycje) || []).forEach(function (p) { var t = stanPozycji(p).typ; if (t === 'slownik') { na++; w += Number(p.w) || 0; } else if (t === 'poza') poza++; });
-    return { na: na, poza: poza, w: w };
+    var roz = 0, rw = 0;
+    ((d && d.pozycje) || []).forEach(function (p) {
+      var t = stanPozycji(p).typ;
+      if (t === 'slownik') {
+        na++;
+        if (p.roz && p.roz.status === 'szkic' && Number(p.il)) { var wp = Math.round(Number(p.w) * Number(p.roz.il_przyj) / Number(p.il)); w += wp; roz++; rw += (Number(p.w) || 0) - wp; }
+        else w += Number(p.w) || 0;
+      } else if (t === 'poza') poza++;
+    });
+    return { na: na, poza: poza, w: w, roz: roz, rw: rw };
   }
   function arkPrzyjecie() {
     var z = S.potw || {}, d0 = znajdz(z.id) || {}, d = Object.assign({}, d0, S.dok[z.id] || {}), cof = z.co === 'cofnij';
     var wiersz = function (et, wart) { return '<div class="cw"><span class="etykieta">' + et + '</span><span class="w">' + wart + '</span><span></span></div>'; };
     var p = podsumujPrzyjecie(z.id);
-    var tresc = cof
+    var tresc = cof && jestWZ(d)
+      ? wiersz('Dokument', esc(d.nr_mag || '') + ' · ' + esc(d.nr || '')) +
+        wiersz('Co się stanie', 'Korekta KOR odejmie ze stanu wszystkie pozycje tej WZ, a WZ zostanie oznaczona jako cofnięta. Potem wpisz ją jeszcze raz.') +
+        wiersz('Ślad', 'WZ i korekta zostają w historii; nic nie znika.')
+      : cof && d.status === 'zakup'
+      ? wiersz('Dokument', 'faktura ' + esc(d.nr || '') + (d.nr_mag ? ' · ' + esc(d.nr_mag) : '')) +
+        wiersz('Co się stanie', 'Połączenie z WZ się cofnie: wartość wróci do cen z WZ, a WZ znowu będą czekać na fakturę. Faktura wróci do skrzynki.') +
+        wiersz('Ślad', 'Połączenie i korekta zostają w historii; nic nie znika.')
+      : cof
       ? wiersz('Dokument', esc(d.nr_mag || '') + ' · faktura ' + esc(d.nr || '')) +
         wiersz('Co się stanie', 'Korekta KOR odejmie ze stanu wszystkie pozycje tej dostawy, a faktura wróci do skrzynki.') +
         wiersz('Ślad', 'Przyjęcie i korekta zostają w historii; nic nie znika.')
       : wiersz('Data stanu', R.dataPl(d.dostawa) + ' (data dostawy z faktury)') +
         wiersz('Na stan', p.na + ' ' + odm(p.na, 'pozycja', 'pozycje', 'pozycji') + ' · ' + R.zl(p.w) + ' netto') +
         (p.poza ? wiersz('Poza magazynem', p.poza + ' ' + odm(p.poza, 'pozycja', 'pozycje', 'pozycji') + ' — bez ruchu na stanie') : '') +
+        (p.roz ? wiersz('Mniej niż na fakturze', p.roz + ' ' + odm(p.roz, 'pozycja', 'pozycje', 'pozycji') + ' · ' + R.zl(p.rw) + ' do korekty — trafią do „Do korekty”') : '') +
         wiersz('Numer', 'nadam przy przyjęciu: FZ …/' + esc(String(d.dostawa || '').slice(5, 7)) + '/' + esc(String(d.dostawa || '').slice(0, 4)));
-    return arkNag(cof ? 'Cofnąć przyjęcie?' : 'Przyjąć na stan?', esc(krotkoD(d.dost)) + ' · ' + esc(d.nr || '')) +
+    return arkNag(cof ? (jestWZ(d) ? 'Cofnąć WZ?' : d.status === 'zakup' ? 'Cofnąć połączenie z WZ?' : 'Cofnąć przyjęcie?') : 'Przyjąć na stan?', esc(krotkoD(d.dost)) + ' · ' + esc(d.nr || '')) +
       '<div class="ark-tresc"><div class="cert-wiersze">' + tresc + '</div></div>' +
       '<div class="ark-stopka"><button class="drugi" data-a="zamknij">Anuluj</button>' +
-        '<button class="glowny" data-a="' + (cof ? 'cofnij-tak' : 'przyjmij-tak') + '" data-test="' + (cof ? 'cofnij-tak' : 'przyjmij-tak') + '"' + (S.zajete ? ' disabled' : '') + '>' + (cof ? 'Cofnij przyjęcie' : 'Przyjmij na stan') + '</button></div>';
+        '<button class="glowny" data-a="' + (cof ? 'cofnij-tak' : 'przyjmij-tak') + '" data-test="' + (cof ? 'cofnij-tak' : 'przyjmij-tak') + '"' + (S.zajete ? ' disabled' : '') + '>' + (cof ? (jestWZ(d) ? 'Cofnij WZ' : d.status === 'zakup' ? 'Cofnij połączenie' : 'Cofnij przyjęcie') : 'Przyjmij na stan') + '</button></div>';
   }
   /* ── certyfikat KSeF (architekt): zapas na logowanie łącznika, gdy wygaśnie token ── */
   function dataChwili(ts) { return ts ? R.dataPl(R.dzisWarszawa(Date.parse(ts))) : '—'; }
@@ -2431,6 +3290,7 @@ button.tw:hover{background:var(--wybrany)}
     if (!el || S.etap !== 'app') return;
     var a = el.getAttribute('data-a');
     if (el.disabled) return;
+    if (klik020(a, el)) return;
     if (a === 'zamknij') { zamknijArkusz(); return; }
     if (a === 'menu') { otworzArkusz('menu'); return; }
     if (a === 'pomoc') { otworzArkusz(el.getAttribute('data-e')); return; }
@@ -2518,7 +3378,8 @@ button.tw:hover{background:var(--wybrany)}
         var cof = a === 'cofnij-tak';
         var w = await baza.rpc(cof ? 'magazyn_cofnij_przyjecie' : 'magazyn_przyjmij_dok', { p_dokument: pz.id });
         zamknijArkusz(); S.potw = null;
-        toast(cof ? 'Cofnięto ' + w.cofniety + ' korektą ' + w.nr + '.' : 'Przyjęto na stan: ' + w.nr + ' · ' + w.pozycje + ' ' + odm(w.pozycje, 'pozycja', 'pozycje', 'pozycji') + ', ' + R.zl(w.wartosc_gr) + ' netto.');
+        toast(cof ? 'Cofnięto ' + w.cofniety + (w.nr ? ' korektą ' + w.nr : '') + '.' : 'Przyjęto na stan: ' + w.nr + ' · ' + w.pozycje + ' ' + odm(w.pozycje, 'pozycja', 'pozycje', 'pozycji') + ', ' + R.zl(w.wartosc_gr) + ' netto' +
+          (w.roznice ? ' · do korekty: ' + w.roznice : '') + (w.zamkniete ? ' · korekta zamknęła różnice: ' + w.zamkniete : '') + '.');
         await poZmianie();
       });
       return;
@@ -2581,11 +3442,13 @@ button.tw:hover{background:var(--wybrany)}
       if (S.ekran === 'rw') wczytajRw(S.rw && S.rw.dzien).then(render);
       if (S.ekran === 'stany') wczytajStany().then(render);
       if (S.ekran === 'miesiac') wczytajMiesiac(S.mc && S.mc.miesiac).then(render);
+      if (S.ekran === 'zuzycie') wczytajZuzycie().then(render);
       return;
     }
     if (a === 'zakres') {
       S.zakres = el.getAttribute('data-v'); render();
       if (S.zakres === 'wszystkie' && !S.skWszystkie) { S.skWszystkie = true; wczytajSkrzynke().then(render); }
+      if (S.zakres === 'korekty') wczytajKorekty().then(render);
       return;
     }
     if (a === 'rodzaj') { S.rodzaj = el.getAttribute('data-v'); render(); return; }
@@ -2673,6 +3536,7 @@ button.tw:hover{background:var(--wybrany)}
   document.addEventListener('input', function (ev) {
     var el = ev.target, f = el.getAttribute && el.getAttribute('data-f');
     if (!f) return;
+    if (wpis020(f, el)) return;
     if (f === 'w-szukaj' && S.wybor) { S.wybor.szukaj = el.value; var box = $('[data-czesc="w-lista-box"]'); if (box) box.innerHTML = arkWybor(true); return; }
     if (f === 'w-prz' && S.wybor) {
       S.wybor.prz = el.value;
@@ -2686,7 +3550,7 @@ button.tw:hover{background:var(--wybrany)}
       }
       return;
     }
-    if (f === 'szukaj') { S.szukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(function () { var l = $('.lewa'); if (l) l.innerHTML = wListaDok(); }, 150); return; }
+    if (f === 'szukaj') { S.szukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(function () { var l = $('.lewa'); if (l) l.innerHTML = S.zakres === 'korekty' ? wListaKorekt() : wListaDok(); }, 150); return; }
     if (f === 'tw-szukaj') { S.twSzukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(function () { var b = $('[data-czesc="tw-lista"]'); if (b) b.innerHTML = wTowaryLista(); }, 150); return; }
     if (f === 'sl-szukaj') { S.slSzukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(odswiezSlownikCzesci, 150); return; }
     if (f === 'st-szukaj') { S.stSzukaj = el.value; clearTimeout(szukajT); szukajT = setTimeout(function () { if (S.st) podmien('st-lista', '<div data-czesc="st-lista">' + wStLista() + '</div>'); }, 150); return; }
@@ -2700,6 +3564,7 @@ button.tw:hover{background:var(--wybrany)}
   });
   document.addEventListener('change', function (ev) {
     var el = ev.target, f = el.getAttribute && el.getAttribute('data-f');
+    if (f && zmiana020(f, el)) return;
     if (f === 'sl-dost') { S.slDost = el.value; render(); return; }
     if (f === 'st-grupa') { S.stGrupa = el.value; render(); return; }
     if (f === 'cert-klucz') { czytajPlikCert(el, 'klucz'); return; }
