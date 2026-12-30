@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Magazyn">
 <meta name="robots" content="noindex, nofollow">
-<meta name="magazyn-wersja" content="2026-12-29 23:04 · 40a50ed">
+<meta name="magazyn-wersja" content="2026-12-30 02:37 · aff0a9c">
 <title>Magazyn</title>
 <link rel="apple-touch-icon" href="ikona-180.png"><link rel="icon" type="image/png" href="ikona-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,6 +146,11 @@ h1,h2,h3{margin:0}
 .pole{display:flex;flex-direction:column;gap:6px;min-width:0}
 .pole>span{font-size:12px;font-weight:700;color:var(--tekst3);letter-spacing:.06em;text-transform:uppercase}
 .pole select,.pole input{height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--ramka2);background:var(--pow);width:100%}
+/* pola daty: iPad (iOS) rysuje je po swojemu — szersze niż kolumna (wchodziły pod pole obok), z datą na środku i ok. 2 px wyższe.
+   Bez wyglądu systemowego są jak zwykłe pole: szerokość kolumny, ta sama wysokość, data od lewej. Kalendarz iPada otwiera się jak dotąd.
+   Reguła ::-webkit-date-and-time-value osobno: przeglądarka, która jej nie zna, pomija tylko ją. */
+input[type="date"]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;margin:0;text-align:left}
+input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .siatka2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .siatka3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;align-items:end}
 .seg.zawijany{flex-wrap:wrap}
@@ -448,7 +453,7 @@ button.tw:hover{background:var(--wybrany)}
 .arkusz.wysoki{height:min(900px,100%)}
 .arkusz.wysoki .ark-tresc>*,.prot-ark .ark-tresc>*{flex-shrink:0}
 .ark-stopka>.info{flex:1 1 240px;align-self:center;font-size:13px;color:var(--tekst2)}
-.pole-d{height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--ramka2);background:var(--pow);min-width:0}
+.pole-d{height:44px;padding:0 12px;border-radius:11px;border:1px solid var(--ramka2);background:var(--pow);min-width:0}
 .uw-t{color:var(--uwTekst);font-weight:700}
 .zdj-pas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .zdj{position:relative;width:96px;height:96px;border-radius:12px;overflow:hidden;border:1px solid var(--ramka2);background:var(--pow3);display:flex;align-items:center;justify-content:center}
